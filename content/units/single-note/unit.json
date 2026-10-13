@@ -4,8 +4,50 @@
   "category": "右手拨弦",
   "title": "单音拨弦",
   "instrument": "electric-guitar",
-  "prerequisites": [
-    "posture"
+  "summary": "用拨片把一根弦拨响。这是所有右手技巧的起点，练的是「干净」不是「快」。",
+  "prerequisites": ["posture"],
+  "scores": [
+    {
+      "id": "open-strings",
+      "label": "空弦单音",
+      "file": "scores/open-strings.gp",
+      "hint": "六根弦每根单独拨一次。听的是有没有蹭到旁边的弦。"
+    },
+    {
+      "id": "two-strings",
+      "label": "两根弦之间来回",
+      "file": "scores/two-strings.gp",
+      "hint": "在相邻两根弦之间来回。练的是拨片行程一样长，不是速度。"
+    },
+    {
+      "id": "four-frets",
+      "label": "同一根弦上的四个音",
+      "file": "scores/four-frets.gp",
+      "hint": "左手基本不动，注意力全放在右手。拨片穿弦的点要每次都一样。"
+    }
   ],
-  "scores": []
+  "exercises": [
+    {
+      "id": "open-strings",
+      "instruction": "空弦，每根弦拨一次。**听到每个音都是单独响的**才算过——有一丝杂音就是蹭弦了。",
+      "score": "open-strings",
+      "defaultTargetTempo": 60,
+      "cleanReps": 3
+    },
+    {
+      "id": "two-strings",
+      "instruction": "低音 E 与 A 之间来回。让拨片的行程一样长，声音才会一样响。",
+      "score": "two-strings",
+      "defaultTargetTempo": 63,
+      "cleanReps": 3
+    },
+    {
+      "id": "four-frets",
+      "instruction": "同一根弦上四个品，全下拨。左手按好就别动，注意力放在右手穿弦的那个点上。",
+      "score": "four-frets",
+      "defaultTargetTempo": 66,
+      "cleanReps": 3
+    }
+  ],
+  "repertoire": ["song-smoke", "song-sevennation"]
 }

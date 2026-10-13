@@ -67,6 +67,37 @@ const SCORES = [
 :1 7.3{b (0 4)}{v}
 `,
   },
+  // ── content/units/single-note 的练习谱例 ──
+  {
+    path: 'content/units/single-note/scores/open-strings.gp',
+    tex: `
+\\title ('空弦单音')
+\\tempo (60)
+\\ts (4 4)
+:4 0.6 0.5 0.4 0.3 |
+:4 0.2 0.1 0.1 0.2
+`,
+  },
+  {
+    path: 'content/units/single-note/scores/two-strings.gp',
+    tex: `
+\\title ('两根弦之间来回')
+\\tempo (63)
+\\ts (4 4)
+:8 0.6 0.5 0.6 0.5 0.6 0.5 0.6 0.5 |
+:8 0.5 0.6 0.5 0.6 0.5 0.6 0.5 0.6
+`,
+  },
+  {
+    path: 'content/units/single-note/scores/four-frets.gp',
+    tex: `
+\\title ('同一根弦上的四个音')
+\\tempo (66)
+\\ts (4 4)
+:4 0.6 1.6 2.6 3.6 |
+:4 3.6 2.6 1.6 0.6
+`,
+  },
   {
     path: 'content/units/vibrato/scores/plain-vs-vibrato.gp',
     tex: `
