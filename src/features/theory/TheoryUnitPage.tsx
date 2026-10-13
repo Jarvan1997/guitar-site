@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import { Link } from 'react-router-dom'
 import type { TheoryUnit } from '@/domain/model'
 import { setRead, useLearner } from '@/features/mastery/store'
 import { ScorePlayer } from '@/features/score/ScorePlayer'
@@ -33,7 +34,7 @@ export function TheoryUnitPage({ unit }: { unit: TheoryUnit }) {
   return (
     <div className="page-body">
       <Crumb>
-        理论轴 · {unit.category} · 单元
+        理论轴 · <Link to="/browse">{unit.category}</Link> · 单元
       </Crumb>
       <h1 className="page-title">{unit.title}</h1>
       {unit.summary && <p className="page-summary">{unit.summary}</p>}

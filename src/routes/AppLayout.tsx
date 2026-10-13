@@ -13,6 +13,9 @@ export function AppLayout() {
         <Link className="topbar__title" to="/">
           吉他练习
         </Link>
+        <Link className="topbar__link" to="/browse">
+          分类
+        </Link>
         <span className="topbar__spacer" />
         <Link className="topbar__link" to="/dev/player">
           播放器冒烟页

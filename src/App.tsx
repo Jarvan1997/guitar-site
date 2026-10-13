@@ -1,4 +1,5 @@
 import { createHashRouter, RouterProvider } from 'react-router-dom'
+import { BrowsePage } from '@/features/browse/BrowsePage'
 import { GraphPage } from '@/features/graph/GraphPage'
 import { AppLayout } from '@/routes/AppLayout'
 import { DevPlayerPage } from '@/routes/DevPlayerPage'
@@ -14,6 +15,7 @@ const router = createHashRouter([
     element: <AppLayout />,
     children: [
       { index: true, element: <GraphPage /> },
+      { path: 'browse', element: <BrowsePage /> },
       { path: 'u/:unitId', element: <UnitPage /> },
       { path: 'dev/player', element: <DevPlayerPage /> },
     ],

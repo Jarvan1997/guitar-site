@@ -37,6 +37,16 @@ export type TheoryCategory = (typeof THEORY_CATEGORIES)[number]
 export type TechniqueCategory = (typeof TECHNIQUE_CATEGORIES)[number]
 export type Category = TheoryCategory | TechniqueCategory
 
+/**
+ * 分类的补充说明。只有需要解释的才写——主要是让空分类能说清**为什么**是空的，
+ * 因为「和声进行还没内容」和「音色与效果器永远不会有内容」是两件事，
+ * 一个是要做的事，一个是已经做完的取舍。
+ */
+export const CATEGORY_NOTES: Partial<Record<Category, string>> = {
+  和声进行: 'v1 留空容器：分类先建好，内容等走到那一步再写。它按 ADR-0001 的判据还依赖不到任何技术单元。',
+  音色与效果器: '整块出界，永远不会有单元。',
+}
+
 export function isTheoryCategory(value: string): value is TheoryCategory {
   return (THEORY_CATEGORIES as readonly string[]).includes(value)
 }

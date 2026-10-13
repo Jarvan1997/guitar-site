@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import { Link } from 'react-router-dom'
 import { unitsById } from '@/content/loader'
 import type { TechniqueUnit } from '@/domain/model'
 import { masteryOf, recordRep, setTargetTempo, useLearner } from '@/features/mastery/store'
@@ -24,7 +25,7 @@ export function TechniqueUnitPage({ unit }: { unit: TechniqueUnit }) {
   return (
     <div className="page-body">
       <Crumb>
-        技术轴 · {unit.category} · 单元
+        技术轴 · <Link to="/browse">{unit.category}</Link> · 单元
       </Crumb>
       <h1 className="page-title">{unit.title}</h1>
       {unit.summary && <p className="page-summary">{unit.summary}</p>}

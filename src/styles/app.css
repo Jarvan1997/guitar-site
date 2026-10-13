@@ -451,3 +451,95 @@
 .content-problems code {
   color: #ffb3ae;
 }
+
+/* ══ 分类浏览 ══════════════════════════════════════════════ */
+
+.axis {
+  margin-bottom: 30px;
+}
+
+.axis__title {
+  font-family: var(--font-heading);
+  font-size: 15px;
+  font-weight: 600;
+  margin: 0 0 12px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid var(--line);
+}
+
+.cat-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+  gap: 10px;
+}
+
+.cat {
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--panel);
+  padding: 10px 12px 8px;
+}
+
+/* 空分类要一眼看出是空的，但不能像出错——用虚线和弱化的字，不用红。 */
+.cat--empty {
+  border-style: dashed;
+  background: transparent;
+}
+
+.cat__name {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--font-heading);
+  font-size: 13px;
+  font-weight: 600;
+  margin: 0 0 6px;
+}
+
+.cat__count {
+  color: var(--muted);
+  font-size: 11px;
+  font-weight: 400;
+  font-variant-numeric: tabular-nums;
+}
+
+.cat--empty .cat__name {
+  color: var(--muted);
+}
+
+.cat__empty {
+  margin: 0 0 4px;
+  font-size: 12px;
+  color: var(--muted);
+  line-height: 1.5;
+}
+
+.cat__units {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.cat__units li {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  padding: 3px 0;
+  font-size: 13px;
+}
+
+.cat__unit {
+  color: var(--text);
+  text-decoration: none;
+}
+
+.cat__unit:hover {
+  color: var(--accent);
+}
+
+.cat__faces {
+  margin-left: auto;
+  color: var(--muted);
+  font-size: 11px;
+  white-space: nowrap;
+}

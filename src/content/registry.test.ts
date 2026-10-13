@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'vitest'
+import { groupUnitsByCategory } from '@/domain/browse'
 import { findCycle, firstPathViolation } from '@/domain/graph'
 import { TECHNIQUE_CATEGORIES, THEORY_CATEGORIES } from '@/domain/categories'
 import { contentProblems, graph, recommendedPath, units } from './loader'
@@ -117,5 +118,38 @@ describe('谱例', () => {
       }
     }
     expect(broken).toEqual([])
+  })
+})
+
+describe('分类浏览', () => {
+  const groups = groupUnitsByCategory(units, recommendedPath)
+  const all = [...groups.theory, ...groups.technique]
+
+  it('永远返回 18 组，空分类一个都不丢', () => {
+    expect(groups.theory).toHaveLength(THEORY_CATEGORIES.length)
+    expect(groups.technique).toHaveLength(TECHNIQUE_CATEGORIES.length)
+    expect(new Set(all.map((g) => g.category)).size).toBe(18)
+  })
+
+  it('每个单元都落在自己声明的分类里', () => {
+    const misplaced: string[] = []
+    for (const group of all) {
+      for (const unit of group.units) {
+        if (unit.category !== group.category) misplaced.push(`${unit.id}: ${unit.category} ≠ ${group.category}`)
+      }
+    }
+    expect(misplaced).toEqual([])
+  })
+
+  it('「音色与效果器」永远没有单元（整块出界的可执行断言）', () => {
+    const group = all.find((g) => g.category === '音色与效果器')
+    expect(group?.units).toEqual([])
+  })
+
+  it('v1 的空分类是预期的那两个', () => {
+    // 「和声进行」是留空容器，「音色与效果器」整块出界。
+    // 以后往和声进行里填内容时，这条会失败——那时把它改成只断言后者。
+    const empty = all.filter((g) => g.units.length === 0).map((g) => g.category).sort()
+    expect(empty).toEqual(['和声进行', '音色与效果器'].sort())
   })
 })
