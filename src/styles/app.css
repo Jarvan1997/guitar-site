@@ -1,0 +1,381 @@
+/* 应用层布局。颜色一律走 src/styles/theme.css 里的令牌，不写死。 */
+
+
+
+.page-shell {
+  min-height: 100vh;
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font-body, system-ui, 'Noto Sans SC', sans-serif);
+  font-size: 15px;
+}
+
+/* ══ 通用小件 ══════════════════════════════════════════════ */
+
+.page-body {
+  max-width: var(--measure);
+  margin: 0 auto;
+  padding: 36px 28px 96px;
+}
+
+.page-crumb {
+  font-size: 12px;
+  color: var(--muted);
+  letter-spacing: 0.04em;
+  margin: 0 0 6px;
+}
+
+.page-title {
+  font-family: var(--font-heading);
+  font-size: 30px;
+  font-weight: 600;
+  margin: 0 0 6px;
+  letter-spacing: 0.01em;
+}
+
+.page-summary {
+  color: var(--muted);
+  margin: 0 0 18px;
+  font-size: 14px;
+}
+
+.page-prereqs {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 0 0 30px;
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.chip {
+  border: 1px solid var(--line);
+  background: var(--panel);
+  color: var(--text);
+  border-radius: 999px;
+  padding: 2px 10px;
+  font: inherit;
+  font-size: 12px;
+  cursor: pointer;
+  text-decoration: none;
+}
+
+.chip:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.chip--on {
+  border-color: var(--accent);
+  color: var(--accent);
+  background: color-mix(in oklab, var(--accent) 12%, var(--panel));
+}
+
+.page-section {
+  margin: 34px 0 0;
+}
+
+.page-section > h2 {
+  font-family: var(--font-heading);
+  font-size: 15px;
+  font-weight: 600;
+  margin: 0 0 14px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid var(--line);
+  letter-spacing: 0.02em;
+}
+
+.lesson p {
+  margin: 0 0 1em;
+}
+
+.lesson strong {
+  font-weight: 600;
+}
+
+/* ══ A 组：视觉方向 ════════════════════════════════════════ */
+
+/* ══ 练习与应用曲目 ════════════════════════════════════════ */
+
+.exercise {
+  display: flex;
+  gap: 14px;
+  padding: 14px 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.exercise:last-child {
+  border-bottom: none;
+}
+
+.exercise__num {
+  flex: none;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  border: 1px solid var(--line);
+  color: var(--muted);
+  font-size: 12px;
+  display: grid;
+  place-items: center;
+  font-variant-numeric: tabular-nums;
+}
+
+.exercise__main {
+  flex: 1;
+  min-width: 0;
+}
+
+.exercise__instruction {
+  margin: 0 0 6px;
+}
+
+.exercise__meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+  font-size: 12px;
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.exercise__meta b {
+  color: var(--accent);
+  font-weight: 600;
+}
+
+.repertoire {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 12px 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.repertoire:last-child {
+  border-bottom: none;
+}
+
+.repertoire__title {
+  font-weight: 600;
+  margin: 0 0 2px;
+}
+
+.repertoire__note {
+  color: var(--muted);
+  font-size: 12px;
+  margin: 0;
+}
+
+/* ══ B 组：理论单元的面 ════════════════════════════════════ */
+
+.demo-strip {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 0 0 16px;
+}
+
+/* B3 的听音小测 */
+.quiz {
+  border: 1px solid var(--line);
+  background: var(--panel);
+  border-radius: var(--radius);
+  padding: 18px;
+}
+
+.quiz__prompt {
+  margin: 0 0 14px;
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.quiz__options {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 16px;
+}
+
+.quiz__verdict {
+  margin: 14px 0 0;
+  font-size: 13px;
+}
+
+.quiz__verdict--right {
+  color: #3fb950;
+}
+
+.quiz__verdict--wrong {
+  color: #f85149;
+}
+
+/* ══ C 组：单元图的呈现 ════════════════════════════════════ */
+
+.path-list {
+  counter-reset: step;
+}
+
+.path-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 9px 12px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--panel);
+  margin-bottom: 6px;
+}
+
+.path-row--theory {
+  border-left: 3px solid #6ea8fe;
+}
+
+.path-row--technique {
+  border-left: 3px solid #f0883e;
+}
+
+.path-row__num {
+  counter-increment: step;
+  color: var(--muted);
+  font-size: 12px;
+  width: 20px;
+  font-variant-numeric: tabular-nums;
+}
+
+.path-row__num::before {
+  content: counter(step);
+}
+
+.path-row__title {
+  flex: 1;
+  min-width: 0;
+}
+
+.path-row__cat {
+  font-size: 11px;
+  color: var(--muted);
+}
+
+.state-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  flex: none;
+}
+
+.state-dot--not-started {
+  background: var(--line);
+}
+.state-dot--learning {
+  background: #d29922;
+}
+.state-dot--mastered {
+  background: #3fb950;
+}
+.state-dot--rusty {
+  background: #f85149;
+}
+
+.graph-wrap {
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--panel);
+  padding: 12px;
+  overflow-x: auto;
+}
+
+.graph {
+  display: block;
+  height: auto;
+}
+
+.gedge {
+  fill: none;
+  stroke: var(--muted);
+  stroke-width: 1.2;
+  opacity: 0.45;
+}
+
+/* 跨类型边画成虚线：一眼能看出「知识 → 动作」那些少而关键的连接 */
+.gedge--cross {
+  stroke: var(--accent);
+  stroke-width: 1.6;
+  stroke-dasharray: 5 4;
+  opacity: 0.85;
+}
+
+.gnode {
+  cursor: pointer;
+}
+
+.gnode__box {
+  fill: var(--panel-2);
+  stroke: var(--line);
+  stroke-width: 1.2;
+  rx: 6;
+}
+
+.gnode--theory .gnode__box {
+  stroke: #6ea8fe;
+}
+
+.gnode--technique .gnode__box {
+  stroke: #f0883e;
+}
+
+.gnode__title {
+  fill: var(--text);
+  font-size: 11px;
+  pointer-events: none;
+}
+
+.gnode__cat {
+  fill: var(--muted);
+  font-size: 9px;
+  pointer-events: none;
+}
+
+.gnode__state {
+  pointer-events: none;
+}
+
+.graph-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 18px;
+  margin: 12px 0 0;
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.graph-legend span {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.legend-line {
+  width: 22px;
+  height: 0;
+  border-top: 2px dashed var(--accent);
+}
+
+.legend-line--solid {
+  border-top: 2px solid var(--muted);
+  opacity: 0.6;
+}
+
+.toggle-row {
+  display: flex;
+  gap: 8px;
+  margin: 0 0 18px;
+}
+
+/* 谱例下面的一句说明：这段要听什么。 */
+.page-readout {
+  margin: 12px 0 0;
+  font-size: 13px;
+  color: var(--muted);
+}

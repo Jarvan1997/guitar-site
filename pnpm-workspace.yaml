@@ -1,0 +1,4 @@
+# pnpm v11 起，依赖构建脚本的许可改名为 allowBuilds，且是「包名 → 布尔」的映射。
+# pnpm 默认 strictDepBuilds: true，未审批的构建脚本会让 install 直接非零退出。
+allowBuilds:
+  esbuild: true

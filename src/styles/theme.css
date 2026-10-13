@@ -1,0 +1,62 @@
+/*
+ * 两套主题的令牌。见 docs/adr/0002。
+ *
+ * 规则：组件只消费令牌，不写死颜色。每加一个组件都要在两组令牌下各看一眼。
+ * 主题类挂在 <html> 上（不是某个包裹层），这样 body 背景、表单控件
+ * 和滚动条都跟着走。
+ */
+
+/* 默认一套（录音棚/深）。没挂类时的兜底，避免首帧闪白。 */
+:root,
+html.theme-studio {
+  color-scheme: dark;
+  --bg: #14161a;
+  --panel: #1b1e24;
+  --panel-2: #171a1f;
+  --line: #2a2f37;
+  --text: #e8eaef;
+  --muted: #868e9c;
+  --accent: #ff9f43;
+  /* 谱面必须单独成令牌：alphaTab 渲染的是黑谱，两套主题下都得够亮，
+     不能跟着 --panel 走。 */
+  --score-paper: #fdfcf8;
+  --radius: 10px;
+  --font-heading: inherit;
+  --font-body: system-ui, 'Noto Sans SC', 'Source Han Sans SC', sans-serif;
+  --measure: 46em;
+}
+
+/* 谱纸（浅）：米白底、衬线标题、正文栏更窄。 */
+html.theme-paper {
+  color-scheme: light;
+  --bg: #f3ede1;
+  --panel: #fbf7ee;
+  --panel-2: #f6f0e4;
+  --line: #ded3bd;
+  --text: #332c22;
+  --muted: #857a66;
+  --accent: #9a5b2c;
+  --score-paper: #fffefb;
+  --radius: 3px;
+  --font-heading: 'Noto Serif SC', Georgia, 'Songti SC', serif;
+  --font-body: system-ui, 'Noto Sans SC', sans-serif;
+  --measure: 34em;
+}
+
+/* 谱纸主题下正文更松、更窄——这是这套主题身份的一部分，不是可选项。 */
+html.theme-paper .page-body {
+  font-size: 16px;
+  line-height: 1.85;
+}
+
+html.theme-paper .lesson {
+  max-width: 34em;
+}
+
+/* 录音棚主题下谱面是主角：给它更强的存在感。 */
+html.theme-studio .player {
+  border-color: #363c46;
+  box-shadow:
+    0 0 0 1px rgb(255 159 67 / 0.08),
+    0 12px 34px rgb(0 0 0 / 0.35);
+}
