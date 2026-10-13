@@ -1,0 +1,9 @@
+{
+  "id": "song-highway",
+  "kind": "technique",
+  "category": "曲目",
+  "title": "Highway to Hell（AC/DC）",
+  "instrument": "electric-guitar",
+  "prerequisites": ["open-chords","chord-change"],
+  "scores": []
+}

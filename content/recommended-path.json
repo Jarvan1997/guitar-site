@@ -1,0 +1,28 @@
+{
+  "version": 1,
+  "notes": "一条从零到 Enter Sandman 主歌 riff 的默认次序。两条支路（开放和弦 / 强力和弦）交错推进，都要走。第 9 步就出现第一首曲子——前置只排到当时真正需要的那一步，不把理论堆在最前面。必须是单元图的合法拓扑序，由 src/content/registry.test.ts 守住。",
+  "entries": [
+    "note-names",
+    "posture",
+    "single-note",
+    "instrument-tuning",
+    "interval",
+    "notation",
+    "open-chords",
+    "power-chord",
+    "song-smoke",
+    "rhythm-meter",
+    "palm-mute",
+    "song-sevennation",
+    "chord-change",
+    "song-knockin",
+    "alternate-picking",
+    "song-highway",
+    "fretboard",
+    "scale-mode",
+    "bend",
+    "vibrato",
+    "lead-phrase",
+    "song-sandman"
+  ]
+}

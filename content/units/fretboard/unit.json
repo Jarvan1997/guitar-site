@@ -1,0 +1,11 @@
+{
+  "id": "fretboard",
+  "kind": "theory",
+  "category": "指板与指型",
+  "title": "指板与指型",
+  "instrument": "electric-guitar",
+  "prerequisites": [
+    "note-names"
+  ],
+  "scores": []
+}

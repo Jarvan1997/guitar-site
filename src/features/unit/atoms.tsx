@@ -1,38 +1,21 @@
 import type { ReactNode } from 'react'
 import { Link } from 'react-router-dom'
-import {
-  fixtureMastery,
-  graphUnits,
-  masteryLabel,
-  type FixtureExercise,
-  type FixtureRepertoire,
-} from '@/fixtures/units'
-
-/** 单元 id → 标题。前置只存 id，显示时要查名字。 */
-export function unitTitle(id: string): string {
-  return graphUnits.find((u) => u.id === id)?.title ?? id
-}
+import Markdown from 'react-markdown'
+import { unitTitle } from '@/content/loader'
+import type { Exercise } from '@/domain/model'
+import { masteryOf, STATE_LABEL, type LearnerState, type UnitState } from '@/features/mastery/store'
 
 /**
- * 极小的行内标记渲染：只认 `**加粗**`。
- * 真内容那一步会换成正经的 Markdown 渲染（票据 #7 定讲解的引用语法）。
+ * 单元页的公用件。
+ *
+ * `CONTEXT.md` 的 `_Avoid_` 里那些词不许用——「教程 / 文章 / 章节 / 习题 / 歌曲」都是。
+ * 命名一律以术语表为准。
  */
-export function inline(text: string): ReactNode[] {
-  return text.split(/(\*\*[^*]+\*\*)/g).map((part, i) =>
-    part.startsWith('**') && part.endsWith('**') ? (
-      <strong key={i}>{part.slice(2, -2)}</strong>
-    ) : (
-      <span key={i}>{part}</span>
-    ),
-  )
-}
 
-export function LessonBody({ paragraphs }: { paragraphs: string[] }) {
+export function LessonBody({ markdown }: { markdown: string }) {
   return (
     <div className="lesson">
-      {paragraphs.map((p, i) => (
-        <p key={i}>{inline(p)}</p>
-      ))}
+      <Markdown>{markdown}</Markdown>
     </div>
   )
 }
@@ -55,51 +38,41 @@ export function Prereqs({ ids }: { ids: string[] }) {
   )
 }
 
-export function ExerciseRow({
-  exercise,
-  index,
-  selected,
-  onSelect,
-}: {
-  exercise: FixtureExercise
-  index: number
-  selected: boolean
-  onSelect: () => void
-}) {
-  return (
-    <div className="exercise">
-      <span className="exercise__num">{index + 1}</span>
-      <div className="exercise__main">
-        <p className="exercise__instruction">{inline(exercise.instruction)}</p>
-        <div className="exercise__meta">
-          <span>
-            目标速度 <b>{exercise.targetTempo}</b> BPM
-          </span>
-          <span>
-            连续 <b>{exercise.cleanReps}</b> 遍不出错
-          </span>
-          <button type="button" className="chip" onClick={onSelect} disabled={selected}>
-            {selected ? '正在练这条' : '练这条'}
-          </button>
-        </div>
-      </div>
-    </div>
-  )
+export function StateDot({ state }: { state: UnitState }) {
+  return <span className={`state-dot state-dot--${state}`} title={STATE_LABEL[state]} />
 }
 
-export function RepertoireRow({ item }: { item: FixtureRepertoire }) {
+/** 应用曲目的一行。曲子本身也是一个单元，所以这里只显示它的标题。 */
+export function RepertoireRow({ id, title, summary }: { id: string; title: string; summary: string }) {
   return (
     <div className="repertoire">
       <div>
-        <p className="repertoire__title">{item.title}</p>
-        <p className="repertoire__note">{item.note}</p>
+        <p className="repertoire__title">{title}</p>
+        {summary && <p className="repertoire__note">{summary}</p>}
       </div>
-      <span className="chip">打开</span>
+      <Link className="chip" to={`/u/${id}`}>
+        打开
+      </Link>
     </div>
   )
 }
 
-export function StateDot({ unitId }: { unitId: string }) {
-  const state = fixtureMastery[unitId] ?? 'not-started'
-  return <span className={`state-dot state-dot--${state}`} title={masteryLabel[state]} />
+/** 练习的进度：连续几遍不出错，到 N 就是「已掌握」（自评）。 */
+export function ExerciseProgress({
+  unitId,
+  exercise,
+  learner,
+}: {
+  unitId: string
+  exercise: Exercise
+  learner: LearnerState
+}) {
+  const mastery = masteryOf(learner, unitId, exercise.id, exercise.defaultTargetTempo)
+
+  return (
+    <span>
+      连续 <b>{mastery.cleanReps}</b> / {exercise.cleanReps} 遍不出错
+      {mastery.stage === 'mastered' && <b className="exercise__mastered">已掌握</b>}
+    </span>
+  )
 }

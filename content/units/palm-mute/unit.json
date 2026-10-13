@@ -1,0 +1,12 @@
+{
+  "id": "palm-mute",
+  "kind": "technique",
+  "category": "闷音",
+  "title": "掌闷",
+  "instrument": "electric-guitar",
+  "prerequisites": [
+    "power-chord",
+    "rhythm-meter"
+  ],
+  "scores": []
+}

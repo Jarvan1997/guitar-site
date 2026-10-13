@@ -1,0 +1,27 @@
+{
+  "id": "vibrato",
+  "kind": "technique",
+  "category": "表现技巧",
+  "title": "揉弦",
+  "instrument": "electric-guitar",
+  "summary": "按住一个音，手腕来回转，让音高均匀地上下摆。它决定一个音「唱」不「唱」。",
+  "prerequisites": ["single-note"],
+  "scores": [
+    {
+      "id": "plain-vs-vibrato",
+      "label": "平音与揉弦对照",
+      "file": "scores/plain-vs-vibrato.gp",
+      "hint": "第 1 小节先平音后揉弦，第 2 小节全揉。差别就是「唱」和「不唱」。"
+    }
+  ],
+  "exercises": [
+    {
+      "id": "hold-and-vibrato",
+      "instruction": "G 弦第 7 品按住，先弹一个平音，再弹同一个音加揉弦。盯住的是**宽度均匀**，不是快。",
+      "score": "plain-vs-vibrato",
+      "defaultTargetTempo": 60,
+      "cleanReps": 3
+    }
+  ],
+  "repertoire": ["song-knockin"]
+}

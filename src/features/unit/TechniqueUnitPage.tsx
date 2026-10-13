@@ -1,18 +1,25 @@
 import { useState } from 'react'
+import { unitsById } from '@/content/loader'
+import type { TechniqueUnit } from '@/domain/model'
+import { masteryOf, recordRep, setTargetTempo, useLearner } from '@/features/mastery/store'
 import { ScorePlayer } from '@/features/score/ScorePlayer'
-import { bendUnit } from '@/fixtures/units'
-import { Crumb, ExerciseRow, LessonBody, Prereqs, RepertoireRow } from './atoms'
+import { Crumb, ExerciseProgress, LessonBody, Prereqs, RepertoireRow } from './atoms'
 
 /**
- * 技术单元页：讲解 / 练习 / 应用曲目三个面（见 CONTEXT.md）。
+ * 技术单元页：讲解 / 练习 / 应用曲目三个面（CONTEXT.md）。
  *
- * 整个页面**只挂一个播放器**，练习列表点哪条就换成哪条。
- * 每个练习自带一个播放器会各建一份 SoundFont 解析、一个 AudioContext、一个 Worker，
- * 而且页面上会有多个「播放」按钮抢同一个意思。
+ * 整个页面**只挂一个播放器**，练习列表点哪条就换成哪条。每条练习自带一个播放器
+ * 会各建一份 SoundFont 解析、一个 AudioContext、一个 Worker，而且页面上会有好几个
+ * 「播放」按钮抢同一个意思。
  */
-export function TechniqueUnitPage() {
-  const unit = bendUnit
+export function TechniqueUnitPage({ unit }: { unit: TechniqueUnit }) {
+  const learner = useLearner()
   const [selected, setSelected] = useState(0)
+
+  const exercise = unit.exercises[selected]
+  const mastery = exercise
+    ? masteryOf(learner, unit.id, exercise.id, exercise.defaultTargetTempo)
+    : null
 
   return (
     <div className="page-body">
@@ -20,36 +27,90 @@ export function TechniqueUnitPage() {
         技术轴 · {unit.category} · 单元
       </Crumb>
       <h1 className="page-title">{unit.title}</h1>
-      <p className="page-summary">{unit.summary}</p>
+      {unit.summary && <p className="page-summary">{unit.summary}</p>}
       <Prereqs ids={unit.prerequisites} />
 
-      <div className="page-section">
-        <h2>讲解</h2>
-        <LessonBody paragraphs={unit.lesson} />
-      </div>
+      {unit.lesson && (
+        <div className="page-section">
+          <h2>讲解</h2>
+          <LessonBody markdown={unit.lesson} />
+        </div>
+      )}
 
       <div className="page-section">
         <h2>练习</h2>
-        {unit.exercises.map((exercise, i) => (
-          <ExerciseRow
-            key={exercise.id}
-            exercise={exercise}
-            index={i}
-            selected={i === selected}
-            onSelect={() => setSelected(i)}
-          />
-        ))}
-        <ScorePlayer
-          src={unit.exercises[selected]!.scoreUrl}
-          label={`练习 ${selected + 1} · ${unit.exercises[selected]!.targetTempo} BPM`}
-        />
+        {unit.exercises.length === 0 ? (
+          <p className="page-readout">这个单元还没有练习谱例。</p>
+        ) : (
+          <>
+            {unit.exercises.map((item, i) => {
+              const itemMastery = masteryOf(learner, unit.id, item.id, item.defaultTargetTempo)
+              return (
+                <div className="exercise" key={item.id}>
+                  <span className="exercise__num">{i + 1}</span>
+                  <div className="exercise__main">
+                    <p className="exercise__instruction">{item.instruction}</p>
+                    <div className="exercise__meta">
+                      <span>
+                        目标速度 <b>{itemMastery.targetTempo}</b> BPM
+                      </span>
+                      <ExerciseProgress unitId={unit.id} exercise={item} learner={learner} />
+                      <button
+                        type="button"
+                        className="chip"
+                        onClick={() => setSelected(i)}
+                        disabled={i === selected}
+                      >
+                        {i === selected ? '正在练这条' : '练这条'}
+                      </button>
+                      <span className="exercise__mark">
+                        练完一遍：
+                        <button
+                          type="button"
+                          className="chip"
+                          onClick={() => recordRep(unit.id, item.id, item.defaultTargetTempo, true, item.cleanReps)}
+                        >
+                          没出错
+                        </button>
+                        <button
+                          type="button"
+                          className="chip"
+                          onClick={() => recordRep(unit.id, item.id, item.defaultTargetTempo, false, item.cleanReps)}
+                        >
+                          出错了
+                        </button>
+                      </span>
+                    </div>
+                  </div>
+                </div>
+              )
+            })}
+
+            {exercise && mastery && (
+              <ScorePlayer
+                src={exercise.scoreUrl}
+                label={`练习 ${selected + 1} · ${exercise.instruction.slice(0, 18)}…`}
+                targetTempo={mastery.targetTempo}
+                onTargetTempoChange={(bpm) =>
+                  setTargetTempo(unit.id, exercise.id, exercise.defaultTargetTempo, bpm)
+                }
+              />
+            )}
+          </>
+        )}
       </div>
 
       <div className="page-section">
         <h2>应用曲目</h2>
-        {unit.repertoire.map((item) => (
-          <RepertoireRow key={item.title} item={item} />
-        ))}
+        {unit.repertoire.length === 0 ? (
+          <p className="page-readout">还没有挂在这条技术上的曲子。</p>
+        ) : (
+          unit.repertoire.map((songId) => {
+            const song = unitsById.get(songId)
+            if (!song) return null
+            return <RepertoireRow key={songId} id={songId} title={song.title} summary={song.summary} />
+          })
+        )}
       </div>
     </div>
   )

@@ -18,6 +18,13 @@ interface Props {
   autoPlay?: boolean
   /** 藏起谱面但保留播放。听音辨音程那种小测要靠它。 */
   hideScore?: boolean
+  /**
+   * 以 BPM 表达目标速度（练习用）。给了它就按 BPM 显示与调整，
+   * 否则退回按百分比。练习的目标速度和播放速度是**同一个旋钮**——
+   * 分成两个只会让人猜哪个说了算。
+   */
+  targetTempo?: number
+  onTargetTempoChange?: (bpm: number) => void
   /** 隐藏速度与循环控件，只留播放/暂停。 */
   minimal?: boolean
   className?: string
@@ -29,6 +36,8 @@ export function ScorePlayer({
   label,
   autoPlay = false,
   hideScore = false,
+  targetTempo,
+  onTargetTempoChange,
   minimal = false,
   className,
 }: Props) {
@@ -47,23 +56,38 @@ export function ScorePlayer({
     { autoPlay },
   )
 
-  const [speed, setSpeed] = useState(1)
+  const [manualSpeed, setManualSpeed] = useState(1)
+  const [metronome, setMetronome] = useState(false)
+  const scoreTempo = scoreInfo?.tempo ?? null
+  const bpmMode = targetTempo !== undefined && scoreTempo !== null && scoreTempo > 0
+
+  // 速度范围换算成 BPM 的上下界，两种模式共用。
+  const baseTempo = scoreTempo ?? 0
+  const minBpm = Math.round(baseTempo * SPEED_MIN)
+  const maxBpm = Math.round(baseTempo * SPEED_MAX)
+
+  /** 倍速是乘数，不是 BPM——域里说的是 BPM，这里负责把两者接上。 */
+  function speedFor(bpm: number): number {
+    if (baseTempo <= 0) return 1
+    return Math.min(SPEED_MAX, Math.max(SPEED_MIN, bpm / baseTempo))
+  }
 
   // 换谱后 alphaTab 会把倍速重置回 1，所以每次加载完都要重新施加。
   useEffect(() => {
-    if (api && loadCount > 0) api.playbackSpeed = speed
-    // speed 故意不进依赖——拖滑块时下面的 handler 已经即时生效了，
+    if (!api || loadCount === 0) return
+    api.playbackSpeed = bpmMode ? speedFor(targetTempo) : manualSpeed
+    // manualSpeed 故意不进依赖：拖滑块时 handler 已即时生效，
     // 这里只需要在「换谱」这个时机补一次。
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [api, loadCount])
+  }, [api, loadCount, bpmMode, targetTempo])
+
+  // 节拍器就是 alphaTab 自己的这个音量：0 = 关。不用另接一套。
+  useEffect(() => {
+    if (api) api.metronomeVolume = metronome ? 0.5 : 0
+  }, [api, metronome, loadCount])
 
   const playing = playerState === synth.PlayerState.Playing
-  const effectiveBpm = scoreInfo ? Math.round(scoreInfo.tempo * speed) : null
-
-  function changeSpeed(next: number) {
-    setSpeed(next)
-    if (api) api.playbackSpeed = next
-  }
+  const effectiveBpm = bpmMode ? Math.round(targetTempo) : scoreTempo ? Math.round(scoreTempo * manualSpeed) : null
 
   function toggleLoop() {
     if (!api) return
@@ -109,15 +133,22 @@ export function ScorePlayer({
         {!minimal && (
           <>
             <label className="player__speed">
-              速度 {Math.round(speed * 100)}%
-              {effectiveBpm !== null && <span className="player__hint">≈ {effectiveBpm} BPM</span>}
+              {bpmMode ? `目标速度 ${Math.round(targetTempo)} BPM` : `速度 ${Math.round(manualSpeed * 100)}%`}
+              {!bpmMode && effectiveBpm !== null && <span className="player__hint">≈ {effectiveBpm} BPM</span>}
               <input
                 type="range"
-                min={SPEED_MIN}
-                max={SPEED_MAX}
-                step={0.05}
-                value={speed}
-                onChange={(e) => changeSpeed(Number(e.target.value))}
+                min={bpmMode ? minBpm : SPEED_MIN}
+                max={bpmMode ? maxBpm : SPEED_MAX}
+                step={bpmMode ? 1 : 0.05}
+                value={bpmMode ? Math.round(targetTempo) : manualSpeed}
+                onChange={(e) => {
+                  const next = Number(e.target.value)
+                  if (bpmMode) onTargetTempoChange?.(next)
+                  else {
+                    setManualSpeed(next)
+                    if (api) api.playbackSpeed = next
+                  }
+                }}
                 disabled={!ready}
               />
             </label>
@@ -134,10 +165,20 @@ export function ScorePlayer({
                 {rangeBars ? `第 ${rangeBars.from}–${rangeBars.to} 小节` : '在谱面上拖选小节'}
               </span>
             </label>
+
+            <label className="player__loop">
+              <input
+                type="checkbox"
+                checked={metronome}
+                onChange={(e) => setMetronome(e.target.checked)}
+                disabled={!ready}
+              />
+              节拍器
+            </label>
           </>
         )}
 
-        {!hideScore && !ready && <span className="player__hint">加载中…</span>}
+        {!ready && <span className="player__hint">加载中…</span>}
       </div>
 
       {error && <p className="player__error">alphaTab 报错：{error}</p>}

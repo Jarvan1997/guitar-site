@@ -1,0 +1,12 @@
+{
+  "id": "song-smoke",
+  "kind": "technique",
+  "category": "曲目",
+  "title": "Smoke on the Water",
+  "instrument": "electric-guitar",
+  "prerequisites": [
+    "power-chord",
+    "single-note"
+  ],
+  "scores": []
+}

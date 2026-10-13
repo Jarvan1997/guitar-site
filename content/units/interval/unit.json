@@ -1,0 +1,35 @@
+{
+  "id": "interval",
+  "kind": "theory",
+  "category": "音程",
+  "title": "音程",
+  "instrument": "electric-guitar",
+  "summary": "两个音之间的距离。用「度」和「音数」两把尺子量它。",
+  "prerequisites": ["note-names"],
+  "scores": [
+    {
+      "id": "major-third",
+      "label": "大三度 C–E",
+      "file": "scores/major-third.gp",
+      "hint": "先听两个音先后响，再听它们叠在一起。明亮的那组。"
+    },
+    {
+      "id": "minor-third",
+      "label": "小三度 C–E♭",
+      "file": "scores/minor-third.gp",
+      "hint": "只比大三度低一个半音，颜色就暗下来了。"
+    },
+    {
+      "id": "perfect-fifth",
+      "label": "纯五度 C–G",
+      "file": "scores/perfect-fifth.gp",
+      "hint": "7 个半音。最稳的一个音程，强力和弦就是它去掉三度。"
+    },
+    {
+      "id": "octave",
+      "label": "纯八度 C–C",
+      "file": "scores/octave.gp",
+      "hint": "12 个半音。听起来像「同一个音」，只是高低不同。"
+    }
+  ]
+}

@@ -1,4 +1,5 @@
 import { useSearchParams } from 'react-router-dom'
+import { graph, recommendedPath } from '@/content/loader'
 import { GraphView } from './GraphView'
 import { PathView } from './PathView'
 
@@ -7,8 +8,8 @@ import { PathView } from './PathView'
  * 理由：路径回答「我现在该练什么」，图回答「结构长什么样」，
  * 两者要频繁互相参照，分页会把参照变成来回跳转。
  *
- * 视图状态放在 URL 的 `?view=` 里（不是组件内部 state）：这样两种视图都能直接
- * 链接与收藏，刷新和前进后退也不会把视图丢掉。
+ * 视图状态放在 URL 的 `?view=` 里：两种视图因此都能直接链接与收藏，
+ * 刷新和前进后退也不会把视图丢掉。
  */
 export function GraphPage() {
   const [params, setParams] = useSearchParams()
@@ -45,15 +46,15 @@ export function GraphPage() {
             一条默认次序，跟着走就行。图才是真实结构，这条路只是其中一条。
             点「还差」里的前置能跳回去补。
           </p>
-          <PathView />
+          <PathView graph={graph} entries={recommendedPath} />
         </>
       ) : (
         <>
           <p className="page-summary">
-            理论在下、技术在上，边只从下往上走。虚线是跨类型前置——v1 里只有三条，
-            它们是最容易把人卡住的地方。点节点进单元。
+            理论在下、技术在上，边只从下往上走。虚线是跨类型前置——{graph.edges.filter((e) => e.crossType).length}{' '}
+            条，它们是最容易把人卡住的地方。点节点进单元。
           </p>
-          <GraphView />
+          <GraphView graph={graph} />
         </>
       )}
     </div>

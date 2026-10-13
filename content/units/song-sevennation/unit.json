@@ -1,0 +1,9 @@
+{
+  "id": "song-sevennation",
+  "kind": "technique",
+  "category": "曲目",
+  "title": "Seven Nation Army（White Stripes）",
+  "instrument": "electric-guitar",
+  "prerequisites": ["single-note"],
+  "scores": []
+}

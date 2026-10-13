@@ -1,0 +1,11 @@
+{
+  "id": "chord-construction",
+  "kind": "theory",
+  "category": "和弦构成",
+  "title": "和弦构成",
+  "instrument": "electric-guitar",
+  "prerequisites": [
+    "interval"
+  ],
+  "scores": []
+}

@@ -1,5 +1,6 @@
 import { useMemo } from 'react'
-import { graphEdges, graphUnits, type GraphUnit } from '@/fixtures/units'
+import type { PrerequisiteEdge } from '@/domain/graph'
+import type { Unit } from '@/domain/model'
 
 /**
  * 单元图的布局。见 docs/adr/0004。
@@ -17,10 +18,7 @@ const STACK_GAP = 12
 const MARGIN_X = 16
 const TOP_Y = 22
 
-export interface LaidOutNode extends GraphUnit {
-  x: number
-  y: number
-}
+export type LaidOutNode = Unit & { x: number; y: number }
 
 export interface LaidOutEdge {
   from: string
@@ -50,19 +48,19 @@ export function fitTitle(title: string, budget = 11): string {
   return `${out}…`
 }
 
-export function useGraphLayout() {
+export function useGraphLayout(allUnits: readonly Unit[], allEdges: readonly PrerequisiteEdge[]) {
   return useMemo(() => {
-    const depth = new Map<string, number>(graphUnits.map((u) => [u.id, 0]))
-    const indegree = new Map<string, number>(graphUnits.map((u) => [u.id, 0]))
-    const next = new Map<string, string[]>(graphUnits.map((u) => [u.id, []]))
+    const depth = new Map<string, number>(allUnits.map((u) => [u.id, 0]))
+    const indegree = new Map<string, number>(allUnits.map((u) => [u.id, 0]))
+    const next = new Map<string, string[]>(allUnits.map((u) => [u.id, []]))
 
-    for (const edge of graphEdges) {
+    for (const edge of allEdges) {
       next.get(edge.from)?.push(edge.to)
       indegree.set(edge.to, (indegree.get(edge.to) ?? 0) + 1)
     }
 
     // 最长路分层：每个单元落在它最深的那个前置的右边一列。
-    const queue = graphUnits.filter((u) => indegree.get(u.id) === 0).map((u) => u.id)
+    const queue = allUnits.filter((u) => indegree.get(u.id) === 0).map((u) => u.id)
     while (queue.length > 0) {
       const id = queue.shift()!
       for (const child of next.get(id) ?? []) {
@@ -75,14 +73,15 @@ export function useGraphLayout() {
 
     const maxDepth = Math.max(...[...depth.values()], 0)
 
-    const groups = new Map<string, GraphUnit[]>()
-    for (const unit of graphUnits) {
+    // 先按「类型 + 深度」分组，同组的竖着摞起来。
+    const groups = new Map<string, Unit[]>()
+    for (const unit of allUnits) {
       const key = `${unit.kind}:${depth.get(unit.id) ?? 0}`
       groups.set(key, [...(groups.get(key) ?? []), unit])
     }
 
     /** 某一类型最高的一摞有多高——两层之间的间距由它决定。 */
-    function bandHeight(kind: GraphUnit['kind']): number {
+    function bandHeight(kind: Unit['kind']): number {
       let tallest = 1
       for (const [key, members] of groups) {
         if (key.startsWith(`${kind}:`)) tallest = Math.max(tallest, members.length)
@@ -93,8 +92,8 @@ export function useGraphLayout() {
     // 理论在下、技术在上——ADR-0001 的原话就是这么写的，图上也照这个画。
     const techniqueH = bandHeight('technique')
     const theoryY = TOP_Y + techniqueH + ROW_GAP
-    const bandY = (kind: GraphUnit['kind']) => (kind === 'technique' ? TOP_Y : theoryY)
-    const bandH = (kind: GraphUnit['kind']) =>
+    const bandY = (kind: Unit['kind']) => (kind === 'technique' ? TOP_Y : theoryY)
+    const bandH = (kind: Unit['kind']) =>
       kind === 'technique' ? techniqueH : bandHeight('theory')
 
     const nodes: LaidOutNode[] = []
@@ -113,7 +112,7 @@ export function useGraphLayout() {
     }
 
     const byId = new Map(nodes.map((n) => [n.id, n]))
-    const edges: LaidOutEdge[] = graphEdges.map((edge) => {
+    const laidOutEdges: LaidOutEdge[] = allEdges.map((edge) => {
       const a = byId.get(edge.from)!
       const b = byId.get(edge.to)!
       const cross = a.kind !== b.kind
@@ -137,9 +136,9 @@ export function useGraphLayout() {
 
     return {
       nodes,
-      edges,
+      edges: laidOutEdges,
       width: MARGIN_X * 2 + (maxDepth + 1) * (NODE_W + COL_GAP) - COL_GAP,
       height: theoryY + bandH('theory') + 26,
     }
-  }, [])
+  }, [allUnits, allEdges])
 }

@@ -1,0 +1,11 @@
+{
+  "id": "single-note",
+  "kind": "technique",
+  "category": "右手拨弦",
+  "title": "单音拨弦",
+  "instrument": "electric-guitar",
+  "prerequisites": [
+    "posture"
+  ],
+  "scores": []
+}

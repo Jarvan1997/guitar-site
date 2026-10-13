@@ -1,0 +1,11 @@
+{
+  "id": "scale-mode",
+  "kind": "theory",
+  "category": "音阶与调式",
+  "title": "音阶与调式",
+  "instrument": "electric-guitar",
+  "prerequisites": [
+    "interval"
+  ],
+  "scores": []
+}

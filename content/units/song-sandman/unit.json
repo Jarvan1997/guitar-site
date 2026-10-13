@@ -1,0 +1,13 @@
+{
+  "id": "song-sandman",
+  "kind": "technique",
+  "category": "曲目",
+  "title": "Enter Sandman 主歌 riff",
+  "instrument": "electric-guitar",
+  "prerequisites": [
+    "power-chord",
+    "palm-mute",
+    "chord-change"
+  ],
+  "scores": []
+}

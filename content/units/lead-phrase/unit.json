@@ -1,0 +1,12 @@
+{
+  "id": "lead-phrase",
+  "kind": "technique",
+  "category": "主奏吉他",
+  "title": "主奏乐句",
+  "instrument": "electric-guitar",
+  "prerequisites": [
+    "alternate-picking",
+    "scale-mode"
+  ],
+  "scores": []
+}

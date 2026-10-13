@@ -1,0 +1,11 @@
+{
+  "id": "alternate-picking",
+  "kind": "technique",
+  "category": "右手拨弦",
+  "title": "交替拨弦",
+  "instrument": "electric-guitar",
+  "prerequisites": [
+    "single-note"
+  ],
+  "scores": []
+}

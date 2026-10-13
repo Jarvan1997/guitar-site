@@ -1,0 +1,11 @@
+{
+  "id": "power-chord",
+  "kind": "technique",
+  "category": "节奏吉他",
+  "title": "强力和弦",
+  "instrument": "electric-guitar",
+  "prerequisites": [
+    "single-note"
+  ],
+  "scores": []
+}

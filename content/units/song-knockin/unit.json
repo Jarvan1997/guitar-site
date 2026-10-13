@@ -1,0 +1,9 @@
+{
+  "id": "song-knockin",
+  "kind": "technique",
+  "category": "曲目",
+  "title": "Knockin' on Heaven's Door（GNR）",
+  "instrument": "electric-guitar",
+  "prerequisites": ["open-chords","chord-change"],
+  "scores": []
+}

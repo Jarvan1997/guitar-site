@@ -1,0 +1,38 @@
+{
+  "id": "bend",
+  "kind": "technique",
+  "category": "表现技巧",
+  "title": "推弦",
+  "instrument": "electric-guitar",
+  "summary": "左手把弦推起来，让音高升到目标音。推的是音高，不是「用力」。",
+  "prerequisites": ["single-note", "interval"],
+  "scores": [
+    { "id": "half-step", "label": "半音推弦", "file": "scores/half-step.gp" },
+    { "id": "full-step", "label": "全音推弦", "file": "scores/full-step.gp" },
+    { "id": "with-vibrato", "label": "推弦加揉弦", "file": "scores/with-vibrato.gp" }
+  ],
+  "exercises": [
+    {
+      "id": "half-step",
+      "instruction": "G 弦第 7 品，无名指推半音到第 8 品的音高。听到目标音就松，别提前放。",
+      "score": "half-step",
+      "defaultTargetTempo": 70,
+      "cleanReps": 3
+    },
+    {
+      "id": "full-step",
+      "instruction": "同一位置推全音（到第 9 品的音高）。推的过程中盯住目标音，不要只看手。",
+      "score": "full-step",
+      "defaultTargetTempo": 60,
+      "cleanReps": 3
+    },
+    {
+      "id": "with-vibrato",
+      "instruction": "推到位之后加揉弦。先慢揉，揉出均匀的宽度再提速。",
+      "score": "with-vibrato",
+      "defaultTargetTempo": 66,
+      "cleanReps": 3
+    }
+  ],
+  "repertoire": ["song-knockin", "song-highway"]
+}

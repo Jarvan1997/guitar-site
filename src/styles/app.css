@@ -379,3 +379,75 @@
   font-size: 13px;
   color: var(--muted);
 }
+
+/* 「读过」是理论单元的进度信号，不是掌握——所以它不借用「已掌握」的绿。 */
+.state-dot--read {
+  background: #6ea8fe;
+}
+
+/* 练习行的打分按钮 */
+.exercise__mark {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.exercise__mastered {
+  color: #3fb950;
+  margin-left: 8px;
+}
+
+/* 讲解的 Markdown 正文 */
+.lesson ul,
+.lesson ol {
+  margin: 0 0 1em;
+  padding-left: 1.4em;
+}
+
+.lesson li {
+  margin-bottom: 0.3em;
+}
+
+.lesson h2,
+.lesson h3 {
+  font-family: var(--font-heading);
+  font-size: 15px;
+  margin: 1.6em 0 0.6em;
+}
+
+.lesson code {
+  background: var(--panel-2);
+  border: 1px solid var(--line);
+  border-radius: 3px;
+  padding: 0 4px;
+  font-size: 0.9em;
+}
+
+.lesson blockquote {
+  margin: 0 0 1em;
+  padding-left: 14px;
+  border-left: 2px solid var(--line);
+  color: var(--muted);
+}
+
+.lesson a {
+  color: var(--accent);
+}
+
+/* 内容问题横幅 */
+.content-problems {
+  background: #3a1d1d;
+  border-bottom: 1px solid #f85149;
+  color: #ffd7d5;
+  padding: 12px 24px;
+  font-size: 13px;
+}
+
+.content-problems ul {
+  margin: 8px 0 0;
+  padding-left: 1.2em;
+}
+
+.content-problems code {
+  color: #ffb3ae;
+}

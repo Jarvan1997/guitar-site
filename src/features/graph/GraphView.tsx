@@ -1,17 +1,27 @@
 import { useNavigate } from 'react-router-dom'
-import { fixtureMastery } from '@/fixtures/units'
+import { useLearner, unitState, STATE_LABEL, type UnitState } from '@/features/mastery/store'
+import type { UnitGraph } from '@/domain/graph'
 import { fitTitle, NODE_H, NODE_W, useGraphLayout } from './useGraphLayout'
 
-const STATE_COLOR: Record<string, string> = {
+/**
+ * 状态颜色。理论单元只会用到 not-started / read（它按定义不可能「已掌握」），
+ * 所以「读过」有自己的颜色而不是借用「已掌握」的绿。
+ */
+const STATE_COLOR: Record<UnitState, string> = {
   'not-started': '#3a4049',
+  read: '#6ea8fe',
   learning: '#d29922',
   mastered: '#3fb950',
   rusty: '#f85149',
 }
 
+const LEGEND: UnitState[] = ['not-started', 'read', 'learning', 'mastered', 'rusty']
+
 /** 单元图：理论在下、技术在上，虚线是跨类型前置。见 docs/adr/0004。 */
-export function GraphView() {
-  const { nodes, edges, width, height } = useGraphLayout()
+export function GraphView({ graph }: { graph: UnitGraph }) {
+  const learner = useLearner()
+  const units = [...graph.units.values()]
+  const { nodes, edges, width, height } = useGraphLayout(units, graph.edges)
   const navigate = useNavigate()
 
   return (
@@ -45,7 +55,7 @@ export function GraphView() {
                 cx={NODE_W - 12}
                 cy={12}
                 r={4}
-                fill={STATE_COLOR[fixtureMastery[node.id] ?? 'not-started']}
+                fill={STATE_COLOR[unitState(learner, node)]}
               />
               <text className="gnode__title" x={12} y={19}>
                 <title>{node.title}</title>
@@ -66,18 +76,11 @@ export function GraphView() {
         <span>
           <i className="legend-line" /> 跨类型前置（理论 → 技术）
         </span>
-        <span>
-          <i className="state-dot state-dot--mastered" /> 已掌握
-        </span>
-        <span>
-          <i className="state-dot state-dot--learning" /> 在练
-        </span>
-        <span>
-          <i className="state-dot state-dot--rusty" /> 生疏
-        </span>
-        <span>
-          <i className="state-dot state-dot--not-started" /> 未开始
-        </span>
+        {LEGEND.map((state) => (
+          <span key={state}>
+            <i className={`state-dot state-dot--${state}`} /> {STATE_LABEL[state]}
+          </span>
+        ))}
       </div>
     </>
   )

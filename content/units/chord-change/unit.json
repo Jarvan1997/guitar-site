@@ -1,0 +1,11 @@
+{
+  "id": "chord-change",
+  "kind": "technique",
+  "category": "左手按弦与换把",
+  "title": "换和弦",
+  "instrument": "electric-guitar",
+  "prerequisites": [
+    "open-chords"
+  ],
+  "scores": []
+}

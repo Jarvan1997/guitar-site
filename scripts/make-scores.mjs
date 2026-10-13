@@ -39,32 +39,42 @@ const SCORES = [
 `,
   },
 
-  // ── 理论单元「音程」的演示谱例 ────────────────────────────────
+  // ── content/units/interval 的演示谱例 ────────────────────────────────
   // 每份都是：第 1 小节先后弹（听出距离），第 2 小节同时弹（听出色彩）。
   // 全部落在 B 弦上，只动一个手指，视线不用跑。
-  { path: 'src/proto/scores/interval-major-third.gp', tex: intervalTex('大三度 C–E', 5) },
-  { path: 'src/proto/scores/interval-minor-third.gp', tex: intervalTex('小三度 C–E♭', 4) },
-  { path: 'src/proto/scores/interval-perfect-fifth.gp', tex: intervalTex('纯五度 C–G', 8) },
-  { path: 'src/proto/scores/interval-octave.gp', tex: intervalTex('纯八度 C–C', 13) },
+  { path: 'content/units/interval/scores/major-third.gp', tex: intervalTex('大三度 C–E', 5) },
+  { path: 'content/units/interval/scores/minor-third.gp', tex: intervalTex('小三度 C–E♭', 4) },
+  { path: 'content/units/interval/scores/perfect-fifth.gp', tex: intervalTex('纯五度 C–G', 8) },
+  { path: 'content/units/interval/scores/octave.gp', tex: intervalTex('纯八度 C–C', 13) },
 
-  // ── 技术单元「推弦」的练习谱例 ────────────────────────────────
+  // ── content/units/bend 的练习谱例 ────────────────────────────────
   // 每条都是「先弹目标音，再推上去」——耳朵先拿到参照，推弦才有对错可言。
   {
-    path: 'src/proto/scores/bend-half-step.gp',
+    path: 'content/units/bend/scores/half-step.gp',
     tex: bendTex('半音推弦', 2, 8),
   },
   {
-    path: 'src/proto/scores/bend-full-step.gp',
+    path: 'content/units/bend/scores/full-step.gp',
     tex: bendTex('全音推弦', 4, 9),
   },
   {
-    path: 'src/proto/scores/bend-vibrato.gp',
+    path: 'content/units/bend/scores/with-vibrato.gp',
     tex: `
 \\title ('推弦加揉弦')
 \\tempo (72)
 \\ts (4 4)
 :2 7.3{b (0 4)}{v} 7.3{b (0 4)}{v} |
 :1 7.3{b (0 4)}{v}
+`,
+  },
+  {
+    path: 'content/units/vibrato/scores/plain-vs-vibrato.gp',
+    tex: `
+\\title ('平音与揉弦')
+\\tempo (66)
+\\ts (4 4)
+:2 7.3 7.3{v} |
+:2 7.3{v} 7.3{v}
 `,
   },
 ]
