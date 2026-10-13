@@ -543,3 +543,50 @@
   font-size: 11px;
   white-space: nowrap;
 }
+
+/* ══ 数据页 ══════════════════════════════════════════════ */
+
+.facts {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(190px, 1fr));
+  gap: 10px;
+  margin: 0;
+}
+
+.facts > div {
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--panel);
+  padding: 10px 12px;
+}
+
+.facts dt {
+  color: var(--muted);
+  font-size: 12px;
+  margin-bottom: 4px;
+}
+
+.facts dd {
+  margin: 0;
+  font-size: 17px;
+  font-variant-numeric: tabular-nums;
+}
+
+.page-note {
+  margin: 20px 0 0;
+  padding: 10px 14px;
+  border-radius: var(--radius);
+  font-size: 13px;
+  border: 1px solid var(--line);
+  background: var(--panel);
+}
+
+.page-note--ok {
+  border-color: #3fb950;
+  color: #3fb950;
+}
+
+.page-note--err {
+  border-color: #f85149;
+  color: #f85149;
+}

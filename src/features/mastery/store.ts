@@ -215,10 +215,32 @@ export function exportLearner(): string {
   return JSON.stringify(state, null, 2)
 }
 
+function isRecord(value: unknown): value is Record<string, unknown> {
+  return typeof value === 'object' && value !== null && !Array.isArray(value)
+}
+
+/**
+ * 导入。**严格校验，且在 commit 之前全部做完**——它是唯一能毁掉
+ * 这个站不可再生数据的一条路径，所以宁可拒收，不可半收。
+ * 任何一条校验不过都直接抛，原状态一个字都不动。
+ */
 export function importLearner(json: string): void {
-  const parsed: unknown = JSON.parse(json)
-  if (typeof parsed !== 'object' || parsed === null) throw new Error('不是一个对象')
-  const candidate = parsed as Partial<LearnerState>
-  if (candidate.version !== 1) throw new Error('版本不认')
-  commit({ version: 1, exercises: candidate.exercises ?? {}, readUnits: candidate.readUnits ?? [] })
+  let parsed: unknown
+  try {
+    parsed = JSON.parse(json)
+  } catch {
+    throw new Error('不是合法的 JSON')
+  }
+  if (!isRecord(parsed)) throw new Error('顶层不是一个对象')
+  if (parsed.version !== 1) throw new Error(`版本不认（读到 ${String(parsed.version)}，期望 1）`)
+  if (!isRecord(parsed.exercises)) throw new Error('exercises 不是一个对象')
+  if (!Array.isArray(parsed.readUnits) || parsed.readUnits.some((id) => typeof id !== 'string')) {
+    throw new Error('readUnits 不是字符串数组')
+  }
+
+  commit({
+    version: 1,
+    exercises: parsed.exercises as Record<string, ExerciseMastery>,
+    readUnits: parsed.readUnits as string[],
+  })
 }
