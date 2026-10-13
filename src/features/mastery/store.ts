@@ -39,7 +39,15 @@ export interface ExerciseMastery {
   cleanReps: number
   lastPracticedAt: string | null
   masteredAt: string | null
-  /** Leitner 盒号 0–3。「生疏」的浮现靠它，v1 只写不读。 */
+  /**
+   * 上一次回答「还稳」的时间。
+   *
+   * **它必须和 lastPracticedAt 分开。** 复习的基准是「上次确认它还稳是什么时候」，
+   * 而练一遍和回答一句「还稳」是两回事。只有 lastPracticedAt 的话，档位升到最高
+   * （60 天）之后，点「还稳」不会移动基准，于是它立刻又被判定为到期、永远问不完。
+   */
+  lastReviewedAt: string | null
+  /** 间隔档位 0–3，对应 3 / 7 / 21 / 60 天。 */
   reviewBox: number
 }
 
@@ -101,23 +109,25 @@ export function exerciseKey(unitId: string, exerciseId: string): string {
   return `${unitId}/${exerciseId}`
 }
 
-/** 取某条练习的状态，没练过就用单元里的种子值补一个默认。 */
+/** 取某条练习的状态。没练过就用单元里的种子值补一个默认。 */
 export function masteryOf(
   learner: LearnerState,
   unitId: string,
   exerciseId: string,
   seedTargetTempo: number,
 ): ExerciseMastery {
-  return (
-    learner.exercises[exerciseKey(unitId, exerciseId)] ?? {
-      stage: 'not-started',
-      targetTempo: seedTargetTempo,
-      cleanReps: 0,
-      lastPracticedAt: null,
-      masteredAt: null,
-      reviewBox: 0,
-    }
-  )
+  const defaults: ExerciseMastery = {
+    stage: 'not-started',
+    targetTempo: seedTargetTempo,
+    cleanReps: 0,
+    lastPracticedAt: null,
+    masteredAt: null,
+    lastReviewedAt: null,
+    reviewBox: 0,
+  }
+  // 用展开合并而不是直接返回存下来的那条：这样以后给这个结构加字段时，
+  // 老的记录会自动补上默认值，不需要写迁移。
+  return { ...defaults, ...learner.exercises[exerciseKey(unitId, exerciseId)] }
 }
 
 /**
@@ -132,14 +142,7 @@ export function recordRep(
   cleanRepsTarget: number,
 ): void {
   const key = exerciseKey(unitId, exerciseId)
-  const current = state.exercises[key] ?? {
-    stage: 'not-started' as MasteryStage,
-    targetTempo: seedTargetTempo,
-    cleanReps: 0,
-    lastPracticedAt: null,
-    masteredAt: null,
-    reviewBox: 0,
-  }
+  const current = masteryOf(state, unitId, exerciseId, seedTargetTempo)
 
   const cleanReps = clean ? current.cleanReps + 1 : 0
   const mastered = cleanReps >= cleanRepsTarget
@@ -158,6 +161,117 @@ export function recordRep(
       },
     },
   })
+}
+
+// ── 复习 ─────────────────────────────────────────────────────
+// 「已掌握」不该是一去不回的状态：练过就永远绿着，哪怕半年没碰。
+// 但降级不能是系统偷偷干的——掌握是自评，所以这里只负责**问**，答案由学习者给。
+
+/** 复习间隔，按档位递增。到顶就停在最后一档。 */
+export const REVIEW_INTERVAL_DAYS = [3, 7, 21, 60] as const
+
+const DAY_MS = 24 * 60 * 60 * 1000
+
+export interface DueExercise {
+  unitId: string
+  unitTitle: string
+  exerciseId: string
+  instruction: string
+  /** 距上次练习或确认过了多少天 */
+  daysSince: number
+  box: number
+  /** 供 answerReview 补默认记录用，不让调用方再查一次 */
+  seedTargetTempo: number
+}
+
+/**
+ * 复习基准 = 上次练习与上次确认**里更近的那个**。
+ * 所以真去练一遍也会自然把时钟重置，不需要额外写什么。
+ */
+function reviewBaseline(mastery: ExerciseMastery): number | null {
+  const stamps = [mastery.lastPracticedAt, mastery.lastReviewedAt]
+    .filter((value): value is string => value !== null)
+    .map((value) => Date.parse(value))
+    .filter((time) => !Number.isNaN(time))
+  return stamps.length > 0 ? Math.max(...stamps) : null
+}
+
+function intervalOf(box: number): number {
+  const index = Math.min(Math.max(box, 0), REVIEW_INTERVAL_DAYS.length - 1)
+  return REVIEW_INTERVAL_DAYS[index]!
+}
+
+/**
+ * 该复习的练习：**已掌握**的、且距上次练习或确认已经超过当前档位间隔的。
+ *
+ * 只有已掌握的才进队列——在练的东西本来就摆在推荐路径上，不需要再提醒一遍。
+ * 结果按「最久没碰」排前面。
+ */
+export function dueForReview(
+  learner: LearnerState,
+  units: readonly Unit[],
+  now: Date = new Date(),
+): DueExercise[] {
+  const due: DueExercise[] = []
+
+  for (const unit of units) {
+    if (unit.kind !== 'technique') continue
+    for (const exercise of unit.exercises) {
+      const mastery = masteryOf(learner, unit.id, exercise.id, exercise.defaultTargetTempo)
+      if (mastery.stage !== 'mastered') continue
+      const baseline = reviewBaseline(mastery)
+      if (baseline === null) continue
+
+      const daysSince = Math.floor((now.getTime() - baseline) / DAY_MS)
+      if (daysSince >= intervalOf(mastery.reviewBox)) {
+        due.push({
+          unitId: unit.id,
+          unitTitle: unit.title,
+          exerciseId: exercise.id,
+          instruction: exercise.instruction,
+          daysSince,
+          box: mastery.reviewBox,
+          seedTargetTempo: exercise.defaultTargetTempo,
+        })
+      }
+    }
+  }
+
+  return due.sort((a, b) => b.daysSince - a.daysSince)
+}
+
+/**
+ * 回答一次复习提问。
+ *
+ * - 「还稳」→ 档位 +1（到顶就停在最后一档），记下确认时间
+ * - 「生疏了」→ 变成「生疏」（**不是**回到「在练」）：连续遍数归零、档位归零
+ *
+ * 「生疏」与「在练」是两件事：一个是「我本来会的，丢了」，一个是「我正在练」。
+ * 混成一个会丢掉唯一那点信息——图上看到红点就知道该回头捡，看到黄点是在推进。
+ * 再练一遍（recordRep）自然就回到「在练」。
+ *
+ * 没有第三个选项，也不会自动降级。系统只问，答案由你给。
+ */
+export function answerReview(
+  unitId: string,
+  exerciseId: string,
+  seedTargetTempo: number,
+  stillSolid: boolean,
+): void {
+  const key = exerciseKey(unitId, exerciseId)
+  const current = masteryOf(state, unitId, exerciseId, seedTargetTempo)
+
+  const next: ExerciseMastery = stillSolid
+    ? {
+        ...current,
+        reviewBox: Math.min(current.reviewBox + 1, REVIEW_INTERVAL_DAYS.length - 1),
+        lastReviewedAt: new Date().toISOString(),
+      }
+    : // 这里**不动** lastReviewedAt：那个字段的意思是「上次确认它还算数」，
+      // 而「生疏了」正是相反的意思。
+      { ...current, stage: 'rusty', cleanReps: 0, reviewBox: 0 }
+
+  commit({ ...state, exercises: { ...state.exercises, [key]: next } })
 }
 
 export function setTargetTempo(

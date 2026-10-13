@@ -1,5 +1,14 @@
 import { beforeEach, describe, expect, it } from 'vitest'
-import { exportLearner, importLearner, recordRep, setRead } from './store'
+import type { Unit } from '@/domain/model'
+import {
+  answerReview,
+  dueForReview,
+  exportLearner,
+  importLearner,
+  masteryOf,
+  recordRep,
+  setRead,
+} from './store'
 
 /**
  * 这份测试守的是**唯一能毁掉不可再生数据的一条路径**。
@@ -119,5 +128,184 @@ describe('读过', () => {
     expect(JSON.parse(exportLearner()).readUnits).toEqual(['interval'])
     setRead('interval', false)
     expect(JSON.parse(exportLearner()).readUnits).toEqual([])
+  })
+})
+
+// ── 复习 ─────────────────────────────────────────────────────
+
+const DAY = 24 * 60 * 60 * 1000
+
+/** 一个最小的技术单元，用来喂 dueForReview。 */
+const bendUnit: Unit = {
+  kind: 'technique',
+  id: 'bend',
+  title: '推弦',
+  instrument: 'electric-guitar',
+  summary: '',
+  prerequisites: [],
+  lesson: null,
+  scores: [],
+  category: '表现技巧',
+  exercises: [
+    { id: 'half-step', instruction: '半音推弦推到位', scoreUrl: '', defaultTargetTempo: 70, cleanReps: 3 },
+  ],
+  repertoire: [],
+}
+
+const vibratoUnit: Unit = {
+  ...bendUnit,
+  id: 'vibrato',
+  title: '揉弦',
+  exercises: [
+    { id: 'hold', instruction: '揉出均匀的宽度', scoreUrl: '', defaultTargetTempo: 60, cleanReps: 3 },
+  ],
+}
+
+const units = [bendUnit, vibratoUnit]
+
+function daysAgo(n: number): string {
+  return new Date(Date.now() - n * DAY).toISOString()
+}
+
+function seedMastered(unitId: string, exerciseId: string, days: number, box = 0) {
+  importLearner(
+    JSON.stringify({
+      version: 1,
+      exercises: {
+        [`${unitId}/${exerciseId}`]: {
+          stage: 'mastered',
+          targetTempo: 70,
+          cleanReps: 3,
+          lastPracticedAt: daysAgo(days),
+          masteredAt: daysAgo(days),
+          lastReviewedAt: null,
+          reviewBox: box,
+        },
+      },
+      readUnits: [],
+    }),
+  )
+}
+
+describe('该复习了', () => {
+  beforeEach(reset)
+
+  it('还没到间隔就不问', () => {
+    seedMastered('bend', 'half-step', 2) // 档位 0 = 3 天
+    expect(dueForReview(JSON.parse(exportLearner()), units)).toEqual([])
+  })
+
+  it('过了间隔就问', () => {
+    seedMastered('bend', 'half-step', 4)
+    const due = dueForReview(JSON.parse(exportLearner()), units)
+    expect(due).toHaveLength(1)
+    expect(due[0]!.unitTitle).toBe('推弦')
+    expect(due[0]!.daysSince).toBe(4)
+  })
+
+  it('只问已掌握的——在练的东西不需要提醒', () => {
+    recordRep('bend', 'half-step', 70, true, 3) // 只连对一遍，还是在练
+    expect(dueForReview(JSON.parse(exportLearner()), units)).toEqual([])
+  })
+
+  it('档位越高，问得越稀', () => {
+    seedMastered('bend', 'half-step', 10, 0) // 档位 0 = 3 天 → 该问
+    expect(dueForReview(JSON.parse(exportLearner()), units)).toHaveLength(1)
+
+    seedMastered('bend', 'half-step', 10, 1) // 档位 1 = 7 天 → 该问
+    expect(dueForReview(JSON.parse(exportLearner()), units)).toHaveLength(1)
+
+    seedMastered('bend', 'half-step', 10, 2) // 档位 2 = 21 天 → 还不到
+    expect(dueForReview(JSON.parse(exportLearner()), units)).toEqual([])
+  })
+
+  it('最久没碰的排前面', () => {
+    importLearner(
+      JSON.stringify({
+        version: 1,
+        exercises: {
+          'bend/half-step': { stage: 'mastered', targetTempo: 70, cleanReps: 3, lastPracticedAt: daysAgo(5), masteredAt: daysAgo(5), lastReviewedAt: null, reviewBox: 0 },
+          'vibrato/hold': { stage: 'mastered', targetTempo: 60, cleanReps: 3, lastPracticedAt: daysAgo(30), masteredAt: daysAgo(30), lastReviewedAt: null, reviewBox: 0 },
+        },
+        readUnits: [],
+      }),
+    )
+    const due = dueForReview(JSON.parse(exportLearner()), units)
+    expect(due.map((d) => d.unitId)).toEqual(['vibrato', 'bend'])
+  })
+})
+
+describe('回答复习提问', () => {
+  beforeEach(reset)
+
+  it('答「还稳」→ 档位 +1，且立刻不再问', () => {
+    seedMastered('bend', 'half-step', 4, 0)
+    const before = JSON.parse(exportLearner())
+    expect(dueForReview(before, units)).toHaveLength(1)
+
+    answerReview('bend', 'half-step', 70, true)
+    const after = JSON.parse(exportLearner())
+    expect(after.exercises['bend/half-step'].reviewBox).toBe(1)
+    expect(after.exercises['bend/half-step'].stage).toBe('mastered')
+    expect(dueForReview(after, units)).toEqual([])
+  })
+
+  it('档位到顶之后再答「还稳」，也不会立刻又被问一遍', () => {
+    // 这是最容易写错的一处：如果复习基准只看 lastPracticedAt，
+    // 档位停在最后一档时基准不动，它就会永远显示「该复习了」。
+    seedMastered('bend', 'half-step', 70, 3)
+    expect(dueForReview(JSON.parse(exportLearner()), units)).toHaveLength(1)
+
+    answerReview('bend', 'half-step', 70, true)
+    const after = JSON.parse(exportLearner())
+    expect(after.exercises['bend/half-step'].reviewBox).toBe(3) // 到顶不再涨
+    expect(dueForReview(after, units)).toEqual([])
+  })
+
+  it('答「生疏了」→ 变成「生疏」（不是回到「在练」）、遍数归零、档位归零', () => {
+    seedMastered('bend', 'half-step', 40, 2)
+    answerReview('bend', 'half-step', 70, false)
+    const after = JSON.parse(exportLearner())
+    // 「生疏」和「在练」必须分得开：前者是「本来会的丢了」，后者是「正在练」。
+    expect(after.exercises['bend/half-step'].stage).toBe('rusty')
+    expect(after.exercises['bend/half-step'].cleanReps).toBe(0)
+    expect(after.exercises['bend/half-step'].reviewBox).toBe(0)
+    // 生疏之后就不再进复习队列了——它已经回到了路上该被看见的地方
+    expect(dueForReview(after, units)).toEqual([])
+  })
+
+  it('生疏之后再练一遍就回到「在练」', () => {
+    seedMastered('bend', 'half-step', 40, 2)
+    answerReview('bend', 'half-step', 70, false)
+    recordRep('bend', 'half-step', 70, true, 3)
+    const after = JSON.parse(exportLearner())
+    expect(after.exercises['bend/half-step'].stage).toBe('learning')
+    expect(after.exercises['bend/half-step'].cleanReps).toBe(1)
+  })
+
+  it('真去练一遍也会把时钟重置——基准取「练习」与「确认」里更近的那个', () => {
+    seedMastered('bend', 'half-step', 40, 0)
+    expect(dueForReview(JSON.parse(exportLearner()), units)).toHaveLength(1)
+
+    recordRep('bend', 'half-step', 70, true, 3)
+    const after = JSON.parse(exportLearner())
+    expect(after.exercises['bend/half-step'].stage).toBe('mastered')
+    expect(dueForReview(after, units)).toEqual([])
+  })
+
+  it('老记录缺 lastReviewedAt 也能读——加字段不该需要写迁移', () => {
+    importLearner(
+      JSON.stringify({
+        version: 1,
+        // 故意漏掉 lastReviewedAt，模拟这个字段存在之前存下来的记录
+        exercises: {
+          'bend/half-step': { stage: 'mastered', targetTempo: 70, cleanReps: 3, lastPracticedAt: daysAgo(4), masteredAt: daysAgo(4), reviewBox: 0 },
+        },
+        readUnits: [],
+      }),
+    )
+    const state = JSON.parse(exportLearner())
+    expect(masteryOf(state, 'bend', 'half-step', 70).lastReviewedAt).toBeNull()
+    expect(dueForReview(state, units)).toHaveLength(1)
   })
 })

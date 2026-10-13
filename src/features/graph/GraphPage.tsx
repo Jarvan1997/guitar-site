@@ -1,5 +1,6 @@
 import { useSearchParams } from 'react-router-dom'
 import { graph, recommendedPath } from '@/content/loader'
+import { ReviewQueue } from '@/features/mastery/ReviewQueue'
 import { GraphView } from './GraphView'
 import { PathView } from './PathView'
 
@@ -21,6 +22,9 @@ export function GraphPage() {
 
   return (
     <div className="page-body" style={view === 'graph' ? { maxWidth: 1040 } : undefined}>
+      {/* 复习队列浮在最上面：它比「继续往下学」更急，因为不复习就是往回退。 */}
+      <ReviewQueue />
+
       <h1 className="page-title">{view === 'path' ? '推荐路径' : '单元图'}</h1>
 
       <div className="toggle-row">

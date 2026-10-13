@@ -590,3 +590,73 @@
   border-color: #f85149;
   color: #f85149;
 }
+
+/* ══ 复习队列 ══════════════════════════════════════════════ */
+
+.review {
+  border: 1px solid var(--accent);
+  border-radius: var(--radius);
+  background: var(--panel);
+  padding: 14px 16px;
+  margin-bottom: 28px;
+}
+
+.review__title {
+  font-family: var(--font-heading);
+  font-size: 14px;
+  font-weight: 600;
+  margin: 0 0 4px;
+  color: var(--accent);
+}
+
+.review__hint {
+  margin: 0 0 12px;
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.6;
+}
+
+.review__list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.review__item {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  padding: 10px 0;
+  border-top: 1px solid var(--line);
+}
+
+.review__main {
+  flex: 1;
+  min-width: 0;
+}
+
+.review__what {
+  margin: 0;
+  font-size: 13px;
+}
+
+.review__what a {
+  color: var(--text);
+}
+
+.review__what a:hover {
+  color: var(--accent);
+}
+
+.review__instruction {
+  margin: 3px 0 0;
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+.review__actions {
+  display: flex;
+  gap: 6px;
+  flex: none;
+}
