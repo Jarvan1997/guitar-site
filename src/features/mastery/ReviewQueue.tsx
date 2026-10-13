@@ -1,5 +1,6 @@
 import { Link } from 'react-router-dom'
 import { units } from '@/content/loader'
+import { Inline } from '@/features/unit/atoms'
 import { answerReview, dueForReview, useLearner } from './store'
 
 /**
@@ -31,7 +32,9 @@ export function ReviewQueue() {
                 上次练 <Link to={`/u/${item.unitId}`}>{item.unitTitle}</Link> 是{' '}
                 <b>{item.daysSince}</b> 天前。
               </p>
-              <p className="review__instruction">{item.instruction}</p>
+              <p className="review__instruction">
+                <Inline text={item.instruction} />
+              </p>
             </div>
             <div className="review__actions">
               <button

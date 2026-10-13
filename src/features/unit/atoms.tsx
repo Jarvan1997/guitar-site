@@ -20,6 +20,26 @@ export function LessonBody({ markdown }: { markdown: string }) {
   )
 }
 
+/**
+ * 短句里的行内 Markdown。
+ *
+ * **所有短文本字段都走它**——单元简介、练习指令、谱例说明。理由是同一份仓库里
+ * 不能有两套行内文本渲染：只给讲解支持加粗、其余当纯文本，作者就得记住哪个字段
+ * 认星号哪个不认，而记错的后果是屏幕上出现两个光秃秃的星号。
+ */
+export function Inline({ text }: { text: string }) {
+  return (
+    <Markdown
+      components={{
+        // 行内用，所以段落不能包成 <p>——否则会嵌进已有的 <p> 里。
+        p: ({ children }) => <>{children}</>,
+      }}
+    >
+      {text}
+    </Markdown>
+  )
+}
+
 export function Crumb({ children }: { children: ReactNode }) {
   return <p className="page-crumb">{children}</p>
 }
@@ -48,7 +68,11 @@ export function RepertoireRow({ id, title, summary }: { id: string; title: strin
     <div className="repertoire">
       <div>
         <p className="repertoire__title">{title}</p>
-        {summary && <p className="repertoire__note">{summary}</p>}
+        {summary && (
+          <p className="repertoire__note">
+            <Inline text={summary} />
+          </p>
+        )}
       </div>
       <Link className="chip" to={`/u/${id}`}>
         打开

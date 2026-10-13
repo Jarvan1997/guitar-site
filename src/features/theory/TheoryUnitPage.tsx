@@ -3,7 +3,7 @@ import { Link } from 'react-router-dom'
 import type { TheoryUnit } from '@/domain/model'
 import { setRead, useLearner } from '@/features/mastery/store'
 import { ScorePlayer } from '@/features/score/ScorePlayer'
-import { Crumb, LessonBody, Prereqs } from '@/features/unit/atoms'
+import { Crumb, Inline, LessonBody, Prereqs } from '@/features/unit/atoms'
 
 /**
  * 理论单元页：讲解 + 可点听谱例 + 听音小测。见 docs/adr/0003。
@@ -37,7 +37,11 @@ export function TheoryUnitPage({ unit }: { unit: TheoryUnit }) {
         理论轴 · <Link to="/browse">{unit.category}</Link> · 单元
       </Crumb>
       <h1 className="page-title">{unit.title}</h1>
-      {unit.summary && <p className="page-summary">{unit.summary}</p>}
+      {unit.summary && (
+        <p className="page-summary">
+          <Inline text={unit.summary} />
+        </p>
+      )}
       <Prereqs ids={unit.prerequisites} />
 
       {unit.lesson && (
@@ -71,7 +75,11 @@ export function TheoryUnitPage({ unit }: { unit: TheoryUnit }) {
             ))}
           </div>
           <ScorePlayer src={scores[demoIndex]!.url} label={scores[demoIndex]!.label} autoPlay />
-          {scores[demoIndex]!.hint && <p className="page-readout">{scores[demoIndex]!.hint}</p>}
+          {scores[demoIndex]!.hint && (
+            <p className="page-readout">
+              <Inline text={scores[demoIndex]!.hint} />
+            </p>
+          )}
         </div>
       )}
 

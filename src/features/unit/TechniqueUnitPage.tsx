@@ -4,7 +4,7 @@ import { unitsById } from '@/content/loader'
 import type { TechniqueUnit } from '@/domain/model'
 import { masteryOf, recordRep, setTargetTempo, useLearner } from '@/features/mastery/store'
 import { ScorePlayer } from '@/features/score/ScorePlayer'
-import { Crumb, ExerciseProgress, LessonBody, Prereqs, RepertoireRow } from './atoms'
+import { Crumb, ExerciseProgress, Inline, LessonBody, Prereqs, RepertoireRow } from './atoms'
 
 /**
  * 技术单元页：讲解 / 练习 / 应用曲目三个面（CONTEXT.md）。
@@ -28,7 +28,11 @@ export function TechniqueUnitPage({ unit }: { unit: TechniqueUnit }) {
         技术轴 · <Link to="/browse">{unit.category}</Link> · 单元
       </Crumb>
       <h1 className="page-title">{unit.title}</h1>
-      {unit.summary && <p className="page-summary">{unit.summary}</p>}
+      {unit.summary && (
+        <p className="page-summary">
+          <Inline text={unit.summary} />
+        </p>
+      )}
       <Prereqs ids={unit.prerequisites} />
 
       {unit.lesson && (
@@ -50,7 +54,9 @@ export function TechniqueUnitPage({ unit }: { unit: TechniqueUnit }) {
                 <div className="exercise" key={item.id}>
                   <span className="exercise__num">{i + 1}</span>
                   <div className="exercise__main">
-                    <p className="exercise__instruction">{item.instruction}</p>
+                    <p className="exercise__instruction">
+                      <Inline text={item.instruction} />
+                    </p>
                     <div className="exercise__meta">
                       <span>
                         目标速度 <b>{itemMastery.targetTempo}</b> BPM
