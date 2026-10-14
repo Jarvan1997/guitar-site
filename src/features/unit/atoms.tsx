@@ -1,6 +1,7 @@
 import type { ReactNode } from 'react'
 import { Link } from 'react-router-dom'
 import Markdown from 'react-markdown'
+import remarkGfm from 'remark-gfm'
 import { unitTitle } from '@/content/loader'
 import type { Exercise } from '@/domain/model'
 import { masteryOf, STATE_LABEL, type LearnerState, type UnitState } from '@/features/mastery/store'
@@ -15,7 +16,9 @@ import { masteryOf, STATE_LABEL, type LearnerState, type UnitState } from '@/fea
 export function LessonBody({ markdown }: { markdown: string }) {
   return (
     <div className="lesson">
-      <Markdown>{markdown}</Markdown>
+      {/* remark-gfm 是必需的：表格、删除线、任务列表都是 GFM 扩展，
+          react-markdown 默认不认——不挂它，一张表格会原样吐出竖线。 */}
+      <Markdown remarkPlugins={[remarkGfm]}>{markdown}</Markdown>
     </div>
   )
 }
@@ -30,6 +33,7 @@ export function LessonBody({ markdown }: { markdown: string }) {
 export function Inline({ text }: { text: string }) {
   return (
     <Markdown
+      remarkPlugins={[remarkGfm]}
       components={{
         // 行内用，所以段落不能包成 <p>——否则会嵌进已有的 <p> 里。
         p: ({ children }) => <>{children}</>,
