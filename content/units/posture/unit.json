@@ -4,6 +4,37 @@
   "category": "基本姿势与发声",
   "title": "持琴与持拨",
   "instrument": "electric-guitar",
+  "summary": "琴怎么放、拨片怎么拿、左手怎么站。这一步不产生音乐，但决定后面所有动作好不好做。",
   "prerequisites": [],
-  "scores": []
+  "scores": [
+    {
+      "id": "right-hand-relax",
+      "label": "右手别攥紧",
+      "file": "scores/right-hand-relax.gp",
+      "hint": "两个音反复拨。听的不是声音，是每一下之间手有没有松开。"
+    },
+    {
+      "id": "left-hand-stand",
+      "label": "左手立起来",
+      "file": "scores/left-hand-stand.gp",
+      "hint": "同一品横着走四根弦，手指立不住就会蹭响旁边的弦。"
+    }
+  ],
+  "exercises": [
+    {
+      "id": "right-hand-relax",
+      "instruction": "低音 E 与 A 上各拨四下。**每拨完一下，右手要能立刻完全松下来**——紧着就是握法的问题，多半是拨片露得太多。",
+      "score": "right-hand-relax",
+      "defaultTargetTempo": 56,
+      "cleanReps": 3
+    },
+    {
+      "id": "left-hand-stand",
+      "instruction": "第 5 品横着走四根弦再走回来。**听的是有没有蹭响旁边的弦**——有就说明手指没立起来，或者按得太靠品丝左边了。",
+      "score": "left-hand-stand",
+      "defaultTargetTempo": 56,
+      "cleanReps": 3
+    }
+  ],
+  "repertoire": []
 }

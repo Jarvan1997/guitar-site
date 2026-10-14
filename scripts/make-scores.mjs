@@ -67,6 +67,28 @@ const SCORES = [
 :1 7.3{b (0 4)}{v}
 `,
   },
+  // ── content/units/posture 的练习谱例 ──
+  // 这两条刻意写得极简单：要盯的是手，不是音符。音一复杂，注意力就跑了。
+  {
+    path: 'content/units/posture/scores/right-hand-relax.gp',
+    tex: `
+\\title ('右手别攥紧')
+\\tempo (56)
+\\ts (4 4)
+:4 0.6 0.6 0.6 0.6 |
+:4 0.5 0.5 0.5 0.5
+`,
+  },
+  {
+    path: 'content/units/posture/scores/left-hand-stand.gp',
+    tex: `
+\\title ('左手立起来')
+\\tempo (56)
+\\ts (4 4)
+:4 5.6 5.5 5.4 5.3 |
+:4 5.3 5.4 5.5 5.6
+`,
+  },
   // ── content/units/single-note 的练习谱例 ──
   {
     path: 'content/units/single-note/scores/open-strings.gp',
