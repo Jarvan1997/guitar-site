@@ -45,7 +45,10 @@ export function TechniqueUnitPage({ unit }: { unit: TechniqueUnit }) {
       <div className="page-section">
         <h2>练习</h2>
         {unit.exercises.length === 0 ? (
-          <p className="page-readout">这个单元还没有练习谱例。</p>
+          <p className="page-readout">
+            这个单元还没有练习谱例。在它写出来之前，依赖它的单元会一直显示「还差」——
+            这是<strong>内容还没写</strong>，不是出了错。
+          </p>
         ) : (
           <>
             {unit.exercises.map((item, i) => {
@@ -96,7 +99,10 @@ export function TechniqueUnitPage({ unit }: { unit: TechniqueUnit }) {
             {exercise && mastery && (
               <ScorePlayer
                 src={exercise.scoreUrl}
-                label={`练习 ${selected + 1} · ${exercise.instruction.slice(0, 18)}…`}
+                // 标题不重复指令：指令可能含 Markdown，按字符截断会把语法露出来
+                // （`**加粗**` 截一半就剩两个星号）。播放器就在列表正下方，
+                // 当前那条已经高亮，标题只需要说明「这是第几条」。
+                label={`练习 ${selected + 1} · ${unit.title}`}
                 targetTempo={mastery.targetTempo}
                 onTargetTempoChange={(bpm) =>
                   setTargetTempo(unit.id, exercise.id, exercise.defaultTargetTempo, bpm)
