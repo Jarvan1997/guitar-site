@@ -4,6 +4,26 @@
   "category": "音与音名",
   "title": "音与音名",
   "instrument": "electric-guitar",
+  "summary": "音怎么命名：一组十二个半音、八度为什么听起来是同一个音、以及升号和降号常常指同一个音高。",
   "prerequisites": [],
-  "scores": []
+  "scores": [
+    {
+      "id": "semitone-vs-tone",
+      "label": "半音与全音",
+      "file": "scores/semitone-vs-tone.gp",
+      "hint": "第 1 小节差一个半音，第 2 小节差两个。第二步明显宽一点。"
+    },
+    {
+      "id": "octave",
+      "label": "八度",
+      "file": "scores/octave.gp",
+      "hint": "跨度很大，但听着像「同一个音」。频率正好翻倍。"
+    },
+    {
+      "id": "enharmonic",
+      "label": "同一个音，两种写法",
+      "file": "scores/enharmonic.gp",
+      "hint": "两个不同的位置，四个完全一样的音——因为它们本来就是同一个音高。"
+    }
+  ]
 }

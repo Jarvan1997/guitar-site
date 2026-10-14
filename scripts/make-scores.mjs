@@ -67,6 +67,39 @@ const SCORES = [
 :1 7.3{b (0 4)}{v}
 `,
   },
+  // ── content/units/note-names 的演示谱例 ──
+  // 三条都落在 B 弦上，只动左手一根手指，视线不用跑；
+  // 而且它们彼此听得出区别——这个单元的小测靠的就是这一点。
+  {
+    path: 'content/units/note-names/scores/semitone-vs-tone.gp',
+    tex: `
+\\title ('半音与全音')
+\\tempo (66)
+\\ts (4 4)
+:2 1.2 2.2 |
+:2 1.2 3.2
+`,
+  },
+  {
+    path: 'content/units/note-names/scores/octave.gp',
+    tex: `
+\\title ('八度')
+\\tempo (66)
+\\ts (4 4)
+:2 1.2 13.2 |
+:2 13.2 1.2
+`,
+  },
+  {
+    path: 'content/units/note-names/scores/enharmonic.gp',
+    tex: `
+\\title ('C♯ 与 D♭ 是同一个音')
+\\tempo (66)
+\\ts (4 4)
+:2 2.2 6.3 |
+:2 (2.2 6.3) (2.2 6.3)
+`,
+  },
   // ── content/units/instrument-tuning 的演示谱例 ──
   {
     path: 'content/units/instrument-tuning/scores/standard-tuning.gp',
