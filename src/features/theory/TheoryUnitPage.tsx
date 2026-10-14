@@ -83,8 +83,13 @@ export function TheoryUnitPage({ unit }: { unit: TheoryUnit }) {
         </div>
       )}
 
-      {/* 只有一段谱例就出不了题——选项得有得选。 */}
-      {scores.length >= 2 && quizScore && (
+      {/*
+        小测要**至少三个**选项。两个是抛硬币，不是测试——答对了也说明不了什么。
+        另外它还有个前提：这个单元的内容得能用耳朵区分。音程可以（大三度和小三度
+        一耳朵的事），定音不行（不给参照音，谁也听不出是标准音还是降半音）。
+        「乐器构造与调弦」因此只有两段演示、不出小测。见 ADR-0003。
+      */}
+      {scores.length >= 3 && quizScore && (
         <div className="page-section">
           <h2>辨一辨</h2>
           <div className="quiz">

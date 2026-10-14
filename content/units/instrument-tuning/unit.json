@@ -4,6 +4,20 @@
   "category": "乐器构造与调弦",
   "title": "乐器构造与调弦",
   "instrument": "electric-guitar",
+  "summary": "琴上各部分是什么，以及定音为什么是 E A D G B E——包括 G 到 B 那一步为什么比别的小。",
   "prerequisites": [],
-  "scores": []
+  "scores": [
+    {
+      "id": "standard-tuning",
+      "label": "标准音的空弦",
+      "file": "scores/standard-tuning.gp",
+      "hint": "低到高一根一根听。注意 G 到 B 那一步比前面三步小。"
+    },
+    {
+      "id": "half-step-down",
+      "label": "降半音的空弦",
+      "file": "scores/half-step-down.gp",
+      "hint": "同一个动作，整组低半音。形状不变，音低了。"
+    }
+  ]
 }

@@ -67,6 +67,29 @@ const SCORES = [
 :1 7.3{b (0 4)}{v}
 `,
   },
+  // ── content/units/instrument-tuning 的演示谱例 ──
+  {
+    path: 'content/units/instrument-tuning/scores/standard-tuning.gp',
+    tex: `
+\\title ('标准音的空弦')
+\\tempo (60)
+\\ts (4 4)
+\\tuning (e4 b3 g3 d3 a2 e2)
+:4 0.6 0.5 0.4 0.3 |
+:2 0.2 0.1
+`,
+  },
+  {
+    path: 'content/units/instrument-tuning/scores/half-step-down.gp',
+    tex: `
+\\title ('降半音的空弦')
+\\tempo (60)
+\\ts (4 4)
+\\tuning (eb4 bb3 gb3 db3 ab2 eb2)
+:4 0.6 0.5 0.4 0.3 |
+:2 0.2 0.1
+`,
+  },
   // ── content/units/posture 的练习谱例 ──
   // 这两条刻意写得极简单：要盯的是手，不是音符。音一复杂，注意力就跑了。
   {
