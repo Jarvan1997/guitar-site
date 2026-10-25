@@ -4,6 +4,26 @@
   "category": "记谱符号",
   "title": "记谱符号",
   "instrument": "electric-guitar",
+  "summary": "看懂站里的谱面：六条线是六根弦、数字是品位、上下叠起来是同时弹，以及那些符号各是什么意思。",
   "prerequisites": [],
-  "scores": []
+  "scores": [
+    {
+      "id": "single-vs-chord",
+      "label": "单音与和弦",
+      "file": "scores/single-vs-chord.gp",
+      "hint": "第 1 小节一列一个数字，第 2 小节一列三个。听的是「同时响」。"
+    },
+    {
+      "id": "hammer-pull",
+      "label": "击弦与勾弦",
+      "file": "scores/hammer-pull.gp",
+      "hint": "第 2、4 个音没有拨的动作，是左手带出来的——力度会比拨出来的轻一点。"
+    },
+    {
+      "id": "slide",
+      "label": "滑音",
+      "file": "scores/slide.gp",
+      "hint": "音高是连续滑过去的，不是从一个音跳到另一个音。"
+    }
+  ]
 }

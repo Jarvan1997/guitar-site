@@ -67,6 +67,39 @@ const SCORES = [
 :1 7.3{b (0 4)}{v}
 `,
   },
+  // ── content/units/notation 的演示谱例 ──
+  // 这个单元教的是「读」，大部分内容没有声音。所以演示只挑三处
+  // 「符号本身就对应一个可听的现象」的地方。
+  {
+    path: 'content/units/notation/scores/single-vs-chord.gp',
+    tex: `
+\\title ('单音与和弦')
+\\tempo (72)
+\\ts (4 4)
+:4 5.6 5.5 5.4 5.3 |
+:4 (5.6 5.5 5.4) (5.6 5.5 5.4) (7.6 7.5 7.4) (7.6 7.5 7.4)
+`,
+  },
+  {
+    path: 'content/units/notation/scores/hammer-pull.gp',
+    tex: `
+\\title ('击弦与勾弦')
+\\tempo (66)
+\\ts (4 4)
+:4 5.3{h} 7.3 7.3{h} 5.3 |
+:4 5.3{h} 7.3 7.3{h} 5.3
+`,
+  },
+  {
+    path: 'content/units/notation/scores/slide.gp',
+    tex: `
+\\title ('滑音')
+\\tempo (66)
+\\ts (4 4)
+:4 5.3{sl} 7.3 7.3 5.3 |
+:4 5.3{sl} 7.3 7.3{sl} 5.3
+`,
+  },
   // ── content/units/note-names 的演示谱例 ──
   // 三条都落在 B 弦上，只动左手一根手指，视线不用跑；
   // 而且它们彼此听得出区别——这个单元的小测靠的就是这一点。
