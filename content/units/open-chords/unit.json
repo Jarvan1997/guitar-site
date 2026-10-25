@@ -4,8 +4,50 @@
   "category": "左手按弦与换把",
   "title": "开放和弦",
   "instrument": "electric-guitar",
-  "prerequisites": [
-    "posture"
+  "summary": "把开放和弦的形状按对：第一批七个，以及「某根弦不响」该怎么查。",
+  "prerequisites": ["posture"],
+  "scores": [
+    {
+      "id": "e-major",
+      "label": "E 和弦",
+      "file": "scores/e-major.gp",
+      "hint": "六根弦都要响。有一根闷着，就是旁边的指头碰到它了。"
+    },
+    {
+      "id": "a-major",
+      "label": "A 和弦",
+      "file": "scores/a-major.gp",
+      "hint": "只有五根弦参与，最粗那根不弹。"
+    },
+    {
+      "id": "g-major",
+      "label": "G 和弦",
+      "file": "scores/g-major.gp",
+      "hint": "低音那根按第 3 品，另外三根空弦——检查空弦有没有被碰着。"
+    }
   ],
-  "scores": []
+  "exercises": [
+    {
+      "id": "e-major",
+      "instruction": "按好 E，**一根一根单独拨**。有哪根不出声，就是旁边的手指碰到了它；全响了再扫。",
+      "score": "e-major",
+      "defaultTargetTempo": 60,
+      "cleanReps": 3
+    },
+    {
+      "id": "a-major",
+      "instruction": "A 只有五根弦参与，最粗那根别让它响。先一根一根查中间四根，再用下拨扫。",
+      "score": "a-major",
+      "defaultTargetTempo": 60,
+      "cleanReps": 3
+    },
+    {
+      "id": "g-major",
+      "instruction": "G 有三根空弦。**空弦最容易在你不注意的时候被左手碰着**——一根一根查完再扫。",
+      "score": "g-major",
+      "defaultTargetTempo": 60,
+      "cleanReps": 3
+    }
+  ],
+  "repertoire": ["song-knockin", "song-highway"]
 }
