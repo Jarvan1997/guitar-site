@@ -4,8 +4,50 @@
   "category": "节奏吉他",
   "title": "强力和弦",
   "instrument": "electric-guitar",
-  "prerequisites": [
-    "single-note"
+  "summary": "根音加五度，没有三度。一个形状走遍指板——摇滚和金属的骨架。",
+  "prerequisites": ["single-note"],
+  "scores": [
+    {
+      "id": "e5",
+      "label": "E5",
+      "file": "scores/e5.gp",
+      "hint": "三个音：根音、五度、高八度。听它既不亮也不暗。"
+    },
+    {
+      "id": "moving-shape",
+      "label": "同一个形状走三个位置",
+      "file": "scores/moving-shape.gp",
+      "hint": "E5 → G5 → A5。音高在变，手型是一个。"
+    },
+    {
+      "id": "downstrokes",
+      "label": "下拨八分音符",
+      "file": "scores/downstrokes.gp",
+      "hint": "同一个 E5 一直下拨。目标是每一下一样响。"
+    }
   ],
-  "scores": []
+  "exercises": [
+    {
+      "id": "e5",
+      "instruction": "按 `0 2 2`，**只响最粗的三根弦**。高音那三根碰到一点都不行——用掌侧贴住或者右手绕开。",
+      "score": "e5",
+      "defaultTargetTempo": 63,
+      "cleanReps": 3
+    },
+    {
+      "id": "moving-shape",
+      "instruction": "同一形状移到第 3 品和第 5 品。**手的形状不要变**，只动整只手的位置。变了就说明你在一个个找音，不是记形状。",
+      "score": "moving-shape",
+      "defaultTargetTempo": 60,
+      "cleanReps": 3
+    },
+    {
+      "id": "downstrokes",
+      "instruction": "E5 的八分音符，全下拨。**每一下都一样响**——不是快，是匀。手腕酸了就停，别硬撑。",
+      "score": "downstrokes",
+      "defaultTargetTempo": 72,
+      "cleanReps": 3
+    }
+  ],
+  "repertoire": ["song-smoke", "song-sandman"]
 }
